@@ -1,0 +1,99 @@
+# DeadPixel — Trepang2 × Minecraft
+
+[English](README.md) · [Русский](README.ru.md) · **Polski**
+
+**Minecraft Java działa obok Trepang2, a jego bloki, moby i wybuchy pojawiają się w obrazie Trepang2** — na właściwej
+głębokości, pod interfejsem, z oświetleniem dopasowanym do sceny. Buduj osłony i patrz, jak pociski je rozgryzają,
+zwolnij czas Skupieniem, a Minecraft zwolni razem z Tobą, zamień ceglany dom granatem w krater, kopnij zombie przez
+cały pokój.
+
+## Co robi
+- **Minecraft w obrazie.** Kamera Trepang2 steruje kamerą Minecrafta; klatka Minecrafta jest wkomponowana w obraz
+  Trepang2 według bufora głębi (dodatek ReShade) i oświetlona otaczającą sceną.
+- **Bullet time, block time.** Skupienie (Q) zwalnia Trepang2 — a z nim świat Minecrafta: moby, lonty TNT, strzały
+  i cząsteczki działają w skali czasu Trepang2.
+- **Bloki to osłona — i się psują.** Każdy blok Minecrafta jest twardy w Trepang2 (Ty i SI się o niego opieracie,
+  pociski się zatrzymują). Twoje pociski kruszą i niszczą bloki według ich twardości: ziemia i szkło od jednego
+  strzału, deski i kamień od kilku, żelazo od magazynka, obsydian nigdy. Strzał w TNT je podpala.
+- **Granaty zostawiają kratery.** Granaty odłamkowe, pociski granatnika, rakiety i miny wybuchają też w Minecrafcie.
+- **TNT z Minecrafta niszczy pokoje Trepang2 — trochę.** Wybuch rozrzuca meble i luźne przedmioty, wybija cienki panel
+  ściany obok (tylko jeśli za nim jest podłoga) i zostawia ślad spalenizny. Podłogi, drzwi i obiekty fabularne
+  zostają. Można to wyłączyć w SETTINGS.
+- **Dwie gry walczą.** Zombie i creepery atakują żołnierzy i kultystów Trepang2; ci odpowiadają prawdziwymi seriami.
+  TNT, creepery, strzały i fajerwerki ranią ludzi Trepang2. Twoje kopnięcie wysyła moba w powietrze; Twoja broń
+  zabija moby.
+- **Kamuflaż (E)** ukrywa Cię też przed mobami Minecrafta: przejdziesz tuż obok nich. Mob tuż przed Tobą jest rysowany
+  półprzezroczyście.
+- **Tryb budowania (NumPad 0).** Mysz, kółko i 1–9 trafiają do Minecrafta: stawiaj bloki tam, gdzie patrzysz — na
+  podłogach, biurkach, ścianach i krzesłach Trepang2 — używaj dowolnego przedmiotu; **E** otwiera kreatywny ekwipunek
+  Minecrafta.
+- **Poziom Trepang2 w Minecrafcie.** Podłogi, schody i ściany stają się niewidzialnymi barierami, więc moby chodzą po
+  każdym poziomie. Każdy poziom dostaje własną część świata Minecrafta.
+
+## Wymagania
+- Windows 10/11, karta graficzna, która uciągnie obie gry (sprawdzone: RTX 4050 w laptopie, 60 fps z limitem przy
+  1920×1200).
+- **Trepang2** (Steam), sprawdzone na buildzie 2484 (30 lipca 2024). Gra jednoosobowa.
+- **Minecraft: Java Edition** z oficjalnym Minecraft Launcherem. DeadPixel używa Minecrafta 26.3 z Fabric Loader 0.19.5
+  we własnym folderze gry; launcher sam pobierze grę przy pierwszym uruchomieniu.
+
+## Instalacja
+1. Uruchom **DeadPixel.exe**. Sam znajdzie Trepang2 (przez Steam) i Minecraft Launcher.
+2. **INSTALL** — instaluje wszystko (≈30 MB). Pliki, które już były w folderze Trepang2, trafiają do kopii zapasowej.
+3. **DEPLOY** — otwiera Minecraft Launcher z wybranym profilem *DeadPixel*: naciśnij tam **PLAY**. Gdy Minecraft otworzy
+   swój świat, DeadPixel uruchomi Trepang2 przez Steam.
+4. Graj w misję lub symulację walki. Minecraft się w niej pojawi.
+
+Windows SmartScreen może ostrzec o nieznanym wydawcy (exe nie jest podpisany): *Więcej informacji → Uruchom mimo to*.
+Niektóre antywirusy oznaczają `dwmapi.dll` / `dxgi.dll` (przez nie ładują się UE4SS i ReShade): tak działają oba
+narzędzia.
+
+## Sterowanie
+| Klawisz | |
+|---|---|
+| Strzał | Pociski niszczą bloki Minecrafta i trafiają moby Minecrafta |
+| Q (Skupienie) | Minecraft zwalnia razem z Tobą |
+| E (Kamuflaż) | Moby Minecrafta tracą Cię z oczu |
+| PPM (Kopnięcie) | Mob przed Tobą odlatuje |
+| NumPad 0 | Tryb budowania wł./wył. (mysz, kółko i 1–9 trafiają do Minecrafta) |
+| LPM / PPM | Tryb budowania: niszcz, atakuj, strzelaj z łuku / postaw blok, użyj przedmiotu |
+| 1–9, kółko | Tryb budowania: slot paska |
+| E | Tryb budowania: ekwipunek Minecrafta (E lub Esc zamyka) |
+| F5 | Minecraft w obrazie wł./wył. |
+| F6 | Wyrównaj podłoże + bloki testowe przed Tobą |
+
+Pasek: jajo zombie, diamentowy miecz, kusza (+ fajerwerki w drugiej ręce), łuk, TNT, krzesiwo, jajo creepera, blok
+trawy, fajerwerki.
+
+## Ustawienia
+DeadPixel → **SETTINGS**: rozdzielczość renderowania Minecrafta (domyślnie 75 %), czy moby na Ciebie polują, czy
+sojusznicy też walczą z mobami. Stosowane przy następnym uruchomieniu Trepang2.
+
+## Odinstalowanie
+DeadPixel → **INSTALL → UNINSTALL** (lub Windows *Aplikacje i funkcje → DeadPixel*). Wszystko znika, pliki z kopii
+zapasowej wracają, profil Minecrafta jest usuwany; Twój świat Minecrafta zostaje, jeśli o to poprosisz.
+
+## Rozwiązywanie problemów
+- Nie widać Minecrafta w Trepang2: Minecraft musi być w swoim świecie, zanim zaczniesz poziom; F5 przełącza obraz.
+  Trepang2 musi działać w DirectX 11 (domyślnie; DEPLOY przekazuje `-dx11`).
+- Skupienie nic nie robi na samym początku symulacji walki: jego pasek jest pusty w samej Trepang2 (ładują go
+  zabójstwa).
+- Logi: `…\Trepang2\CPPFPS\Binaries\Win64\ue4ss\UE4SS.log`, `…\ue4ss\Mods\T2Passthrough\history.log`,
+  `…\Win64\ReShade.log`; Minecraft: `%LOCALAPPDATA%\DeadPixel\minecraft\logs\latest.log`.
+- Po aktualizacji Trepang2: DeadPixel → INSTALL → REPAIR.
+
+## Podziękowania
+- [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) (MIT) — system skryptów dla Unreal Engine.
+- [ReShade](https://reshade.me) (BSD 3-Clause) autorstwa crosire — API dodatków, w którym działa kompozytor.
+- [Fabric Loader i Fabric API](https://fabricmc.net) (Apache 2.0).
+- Przykład *mc-gta5-passthrough* autorstwa rehan (MIT) — mod przekazywania Minecrafta i kompozytor, na których to
+  zbudowano.
+- Czcionki: Chakra Petch, Share Tech Mono, Press Start 2P, Russo One, Play, PT Mono (SIL Open Font License).
+- Zrobione z Claude (Anthropic) w Claude Code: kod, instalator, grafika (proceduralna) i testy.
+- Projekt fanowski. Niezwiązany z Trepang Studios, Team17, Mojang Studios ani Microsoft. *Trepang2* i *Minecraft* to
+  znaki towarowe ich właścicieli.
+
+Tłumaczenie przygotowane przy pomocy AI.
+
+## Licencja
+© 2026 ImmortalSouull. Wszelkie prawa zastrzeżone — ten mod **nie jest open source**. Publikuję go tylko tutaj, na GitHubie, i na [Nexus Mods](https://www.nexusmods.com/profile/ImmortalSouull/mods). Możesz w niego grać, pokazywać go w filmach i na streamach (podając nazwę moda, autora ImmortalSouull i link do strony, z której go pobrano) oraz dodawać go do kolekcji Nexus. Ponowne wrzucanie, zmienione wersje, tłumaczenia i używanie kodu wymagają mojej zgody — Discord: **immortal_souul**. Pełne warunki: [LICENSE](LICENSE); komponenty innych autorów: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
