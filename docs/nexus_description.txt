@@ -1,5 +1,3 @@
-[center][img]https://raw.githubusercontent.com/ImmortalSouull/DeadPixel/main/docs/images/banner.png[/img][/center]
-
 [b]Minecraft Java runs alongside Trepang2, and its blocks, mobs and explosions appear inside Trepang2's picture[/b] — at the right depth, under the HUD, lit to match the scene. Build cover and watch it get chewed apart by gunfire, slow time with Focus and Minecraft slows down with you, frag a brick house into a crater, kick a zombie across the room.
 
 [size=4][b][color=#c0473a]What it does[/color][/b][/size]
