@@ -4,6 +4,7 @@
 <p align="center">
   <a href="https://github.com/ImmortalSouull/DeadPixel/releases/latest"><img alt="Download" src="https://img.shields.io/github/v/release/ImmortalSouull/DeadPixel?style=for-the-badge&color=7a2420&label=version"></a>
   <img alt="Game" src="https://img.shields.io/badge/game-Trepang2%20x%20Minecraft-26262c?style=for-the-badge">
+  <a href="https://www.nexusmods.com/trepang2/mods/358"><img alt="Nexus Mods" src="https://img.shields.io/badge/Nexus-Mods-26262c?style=for-the-badge"></a>
   <a href="https://github.com/ImmortalSouull"><img alt="Author" src="https://img.shields.io/badge/by-ImmortalSouull-26262c?style=for-the-badge"></a>
 </p>
 <!-- header:end -->
@@ -100,4 +101,4 @@ DeadPixel → **УСТАНОВКА → УДАЛИТЬ** (или Windows «При
   товарные знаки их владельцев.
 
 ## Лицензия
-© 2026 ImmortalSouull. Все права защищены — это **не open source**. Мод публикуется только здесь, на GitHub, и на [Nexus Mods](https://www.nexusmods.com/profile/ImmortalSouull/mods). Можно играть, показывать мод в видео и стримах (указав название мода, автора ImmortalSouull и ссылку на страницу, откуда он скачан) и добавлять его в коллекции Nexus. Перезаливы, изменённые версии, переводы и использование кода — только с моего разрешения, Discord: **immortal_souul**. Полный текст: [LICENSE](LICENSE); чужие компоненты: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+© 2026 ImmortalSouull. Все права защищены — это **не open source**. Мод публикуется только здесь, на GitHub, и на [Nexus Mods](https://www.nexusmods.com/trepang2/mods/358). Можно играть, показывать мод в видео и стримах (указав название мода, автора ImmortalSouull и ссылку на страницу, откуда он скачан) и добавлять его в коллекции Nexus. Перезаливы, изменённые версии, переводы и использование кода — только с моего разрешения, Discord: **immortal_souul**. Полный текст: [LICENSE](LICENSE); чужие компоненты: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
