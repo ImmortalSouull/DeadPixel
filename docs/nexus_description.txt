@@ -1,0 +1,240 @@
+[center][img]https://raw.githubusercontent.com/ImmortalSouull/DeadPixel/main/docs/images/banner.png[/img][/center]
+
+[b]Minecraft Java runs alongside Trepang2, and its blocks, mobs and explosions appear inside Trepang2's picture[/b] — at the right depth, under the HUD, lit to match the scene. Build cover and watch it get chewed apart by gunfire, slow time with Focus and Minecraft slows down with you, frag a brick house into a crater, kick a zombie across the room.
+
+[size=4][b][color=#c0473a]What it does[/color][/b][/size]
+[list]
+[*][b]Minecraft in the picture.[/b] Trepang2's camera drives Minecraft's; Minecraft's frame is composited into Trepang2's against its depth buffer (ReShade add-on), relit by the scene around it.
+[*][b]Bullet time, block time.[/b] Focus (Q) slows Trepang2 down — and Minecraft's world with it: mobs, TNT fuses, arrows and particles run at Trepang2's time scale.
+[*][b]Blocks are cover — and they break.[/b] Every Minecraft block is solid in Trepang2 (you and the AI bump into it, bullets stop). Your bullets crack and break blocks by their hardness: dirt and glass go in a shot, planks and stone in a few, iron takes a magazine, obsidian never breaks. Shooting TNT lights it.
+[*][b]Grenades leave craters.[/b] Frags, grenade launcher rounds, rockets and mines blow the same blast into Minecraft.
+[*][b]Minecraft's TNT wrecks Trepang2's rooms — a little.[/b] Blasts throw furniture and loose props, knock out a thin wall panel next to them (only where there is floor behind it) and leave a scorch mark. Floors, doors and scripted pieces stay. Switch it off in SETTINGS.
+[*][b]The two games fight.[/b] Zombies and creepers attack Trepang2's soldiers and cultists; they shoot back with real bursts. TNT, creepers, arrows and fireworks hurt Trepang2's people. Your kick sends a mob flying; your gun kills mobs.
+[*][b]Cloak (E)[/b] hides you from Minecraft's mobs too: walk right past them. A mob right in your face is drawn see-through.
+[*][b]Build mode (NumPad 0).[/b] The mouse, wheel and 1–9 go to Minecraft: place blocks where you look — on Trepang2's floors, desks, walls and chairs — use any item; [b]E[/b] opens Minecraft's creative inventory.
+[*][b]Trepang2's level in Minecraft.[/b] Floors, stairs and walls become invisible barriers, so mobs walk every level. Every level gets its own part of the Minecraft world.
+[/list]
+
+[size=4][b][color=#c0473a]Requirements[/color][/b][/size]
+[list]
+[*]Windows 10/11, a GPU that runs both games (tested: RTX 4050 laptop, 60 fps capped at 1920×1200).
+[*][b]Trepang2[/b] (Steam), tested on build 2484 (30 Jul 2024). Single-player.
+[*][b]Minecraft: Java Edition[/b] with the official Minecraft Launcher. DeadPixel uses Minecraft 26.3 with Fabric Loader 0.19.5 in its own game folder; the launcher downloads the game itself on first start.
+[/list]
+
+[size=4][b][color=#c0473a]Install[/color][/b][/size]
+[list=1]
+[*]Run [b]DeadPixel.exe[/b]. It finds Trepang2 (through Steam) and the Minecraft Launcher by itself.
+[*][b]INSTALL[/b] — installs everything (≈30 MB). Files that were already in Trepang2's folder are backed up.
+[*][b]DEPLOY[/b] — opens the Minecraft Launcher with the [i]DeadPixel[/i] profile selected: press [b]PLAY[/b] there. Once Minecraft has opened its world, DeadPixel starts Trepang2 through Steam.
+[*]Play a mission or a combat sim. Minecraft appears in it.
+[/list]
+
+Windows SmartScreen may warn about an unknown publisher (the exe is not code-signed): [i]More info → Run anyway[/i]. Some antivirus programs flag [font=Courier New]dwmapi.dll[/font] / [font=Courier New]dxgi.dll[/font] (UE4SS and ReShade load through them): that is how both work.
+
+[size=4][b][color=#c0473a]Controls[/color][/b][/size]
+[list]
+[*]Key
+[*][b]Fire[/b] — Bullets break Minecraft blocks and hit Minecraft's mobs
+[*][b]Q (Focus)[/b] — Minecraft slows down with you
+[*][b]E (Cloak)[/b] — Minecraft's mobs lose track of you
+[*][b]RMB (Kick)[/b] — The mob in front of you flies off
+[*][b]NumPad 0[/b] — Build mode on/off (mouse, wheel and 1–9 go to Minecraft)
+[*][b]LMB / RMB[/b] — Build mode: break, attack, shoot the bow / place a block, use the item
+[*][b]1–9, wheel[/b] — Build mode: hotbar slot
+[*][b]E[/b] — Build mode: Minecraft's inventory (E or Esc closes it)
+[*][b]F5[/b] — Minecraft in the picture on/off
+[*][b]F6[/b] — Re-level the ground + test blocks in front of you
+[/list]
+
+Hotbar: zombie egg, diamond sword, crossbow (+ fireworks in the off hand), bow, TNT, flint and steel, creeper egg, grass block, fireworks.
+
+[size=4][b][color=#c0473a]Settings[/color][/b][/size]
+DeadPixel → [b]SETTINGS[/b]: Minecraft's render resolution (75 % by default), whether mobs hunt you, whether allies fight mobs too. Applied the next time Trepang2 starts.
+
+[size=4][b][color=#c0473a]Uninstall[/color][/b][/size]
+DeadPixel → [b]INSTALL → UNINSTALL[/b] (or Windows [i]Apps & features → DeadPixel[/i]). Everything goes, the backed-up files go back, the Minecraft profile is removed; your Minecraft world is kept if you ask it to.
+
+[size=4][b][color=#c0473a]Troubleshooting[/color][/b][/size]
+[list]
+[*]Nothing of Minecraft in Trepang2: Minecraft must be in its world before you start a level; F5 toggles the picture. Trepang2 must run in DirectX 11 (its default; DEPLOY passes [font=Courier New]-dx11[/font]).
+[*]Focus does nothing at a combat sim's very start: its meter starts empty in Trepang2 itself (kills charge it).
+[*]Logs: [font=Courier New]…\Trepang2\CPPFPS\Binaries\Win64\ue4ss\UE4SS.log[/font], [font=Courier New]…\ue4ss\Mods\T2Passthrough\history.log[/font], [font=Courier New]…\Win64\ReShade.log[/font]; Minecraft: [font=Courier New]%LOCALAPPDATA%\DeadPixel\minecraft\logs\latest.log[/font].
+[*]After a Trepang2 update: DeadPixel → INSTALL → REPAIR.
+[/list]
+
+[size=4][b][color=#c0473a]Credits[/color][/b][/size]
+[list]
+[*][url=https://github.com/UE4SS-RE/RE-UE4SS]UE4SS[/url] (MIT) — Unreal Engine scripting system.
+[*][url=https://reshade.me]ReShade[/url] (BSD 3-Clause) by crosire — the add-on API the compositor runs in.
+[*][url=https://fabricmc.net]Fabric Loader and Fabric API[/url] (Apache 2.0).
+[*]The [i]mc-gta5-passthrough[/i] example by rehan (MIT) — the Minecraft passthrough mod and compositor this builds on.
+[*]Fonts: Chakra Petch, Share Tech Mono, Press Start 2P, Russo One, Play, PT Mono (SIL Open Font License).
+[*]Built with Claude (Anthropic) in Claude Code: the code, the installer, the art (procedural) and the testing.
+[*]Fan-made. Not affiliated with Trepang Studios, Team17, Mojang Studios or Microsoft. [i]Trepang2[/i] and [i]Minecraft[/i] are trademarks of their owners.
+[/list]
+
+[size=4][b][color=#c0473a]License[/color][/b][/size]
+© 2026 ImmortalSouull. All rights reserved — this mod is [b]not open source[/b]. It is published only here on GitHub and on [url=https://www.nexusmods.com/profile/ImmortalSouull/mods]Nexus Mods[/url]. You may play it, show it in videos and streams (name the mod, its author ImmortalSouull and the page you downloaded it from, with a link) and add it to Nexus Collections. Re-uploads, modified versions, translations and reusing the code need my permission — Discord: [b]immortal_souul[/b]. Full terms: [url=https://github.com/ImmortalSouull/DeadPixel/blob/main/LICENSE]LICENSE[/url]; third-party parts: [url=https://github.com/ImmortalSouull/DeadPixel/blob/main/THIRD_PARTY_NOTICES.txt]THIRD_PARTY_NOTICES.txt[/url].
+
+[spoiler=Русский]
+[b]Minecraft Java работает рядом с Trepang2, и его блоки, мобы и взрывы появляются прямо в кадре Trepang2[/b] — на правильной глубине, под интерфейсом, с подстроенным под сцену светом. Стройте укрытия и смотрите, как их крошат пули; включайте фокус — и Minecraft замедляется вместе с вами; превращайте кирпичный дом в воронку гранатой; пинком отправляйте зомби через всю комнату.
+
+[size=4][b][color=#c0473a]Возможности[/color][/b][/size]
+[list]
+[*][b]Minecraft в кадре.[/b] Камера Trepang2 управляет камерой Minecraft; кадр Minecraft встраивается в кадр Trepang2 по буферу глубины (дополнение ReShade) и подсвечивается окружающей сценой.
+[*][b]Замедление на двоих.[/b] Фокус (Q) замедляет Trepang2 — и мир Minecraft вместе с ним: мобы, фитили TNT, стрелы и частицы идут в масштабе времени Trepang2.
+[*][b]Блоки — укрытие, и они ломаются.[/b] Каждый блок Minecraft твёрдый в Trepang2 (вы и ИИ в него упираетесь, пули останавливаются). Ваши пули трескают и ломают блоки по прочности: земля и стекло — с выстрела, доски и камень — с нескольких, железо — за магазин, обсидиан — никогда. TNT от выстрела поджигается.
+[*][b]Гранаты оставляют воронки.[/b] Осколочные гранаты, выстрелы гранатомёта, ракеты и мины взрываются и в Minecraft.
+[*][b]TNT из Minecraft крушит комнаты Trepang2 — немного.[/b] Взрыв раскидывает мебель и незакреплённые предметы, выбивает тонкую стеновую панель рядом (только если за ней есть пол) и оставляет гарь. Полы, двери и сюжетные объекты не трогаются. Выключается в НАСТРОЙКАХ.
+[*][b]Две игры воюют.[/b] Зомби и криперы нападают на солдат и культистов Trepang2, те отстреливаются настоящими очередями. TNT, криперы, стрелы и фейерверки ранят людей Trepang2. Пинок отправляет моба в полёт; ваше оружие убивает мобов.
+[*][b]Камуфляж (E)[/b] прячет вас и от мобов Minecraft: можно пройти прямо мимо них. Моб вплотную к вам рисуется полупрозрачным.
+[*][b]Режим стройки (NumPad 0).[/b] Мышь, колесо и 1–9 идут в Minecraft: ставьте блоки туда, куда смотрите — на полы, столы, стены и стулья Trepang2 — используйте любой предмет; [b]E[/b] открывает творческий инвентарь Minecraft.
+[*][b]Уровень Trepang2 в Minecraft.[/b] Полы, лестницы и стены становятся невидимыми барьерами, так что мобы ходят по всем уровням. У каждого уровня своя часть мира Minecraft.
+[/list]
+
+[size=4][b][color=#c0473a]Требования[/color][/b][/size]
+[list]
+[*]Windows 10/11, видеокарта, которая тянет обе игры (проверено: RTX 4050 в ноутбуке, 60 fps с ограничением при 1920×1200).
+[*][b]Trepang2[/b] (Steam), проверено на сборке 2484 (30 июля 2024). Одиночная игра.
+[*][b]Minecraft: Java Edition[/b] с официальным Minecraft Launcher. DeadPixel использует Minecraft 26.3 с Fabric Loader 0.19.5 в своей папке игры; лаунчер сам скачает игру при первом запуске.
+[/list]
+
+[size=4][b][color=#c0473a]Установка[/color][/b][/size]
+[list=1]
+[*]Запустите [b]DeadPixel.exe[/b]. Он сам найдёт Trepang2 (через Steam) и Minecraft Launcher.
+[*][b]УСТАНОВИТЬ[/b] — ставит всё (≈30 МБ). Файлы, которые уже были в папке Trepang2, сохраняются в резервную копию.
+[*][b]В БОЙ[/b] — открывает Minecraft Launcher с выбранным профилем [i]DeadPixel[/i]: нажмите там [b]PLAY[/b]. Когда Minecraft откроет свой мир, DeadPixel запустит Trepang2 через Steam.
+[*]Играйте миссию или симуляцию боя. Minecraft появится в ней.
+[/list]
+
+Windows SmartScreen может предупредить о неизвестном издателе (exe не подписан): «Подробнее → Выполнить в любом случае». Некоторые антивирусы ругаются на [font=Courier New]dwmapi.dll[/font] / [font=Courier New]dxgi.dll[/font] (через них загружаются UE4SS и ReShade): так устроены оба инструмента.
+
+[size=4][b][color=#c0473a]Управление[/color][/b][/size]
+[list]
+[*]Клавиша
+[*][b]Огонь[/b] — Пули ломают блоки Minecraft и попадают по мобам Minecraft
+[*][b]Q (Фокус)[/b] — Minecraft замедляется вместе с вами
+[*][b]E (Камуфляж)[/b] — Мобы Minecraft теряют вас из виду
+[*][b]ПКМ (Пинок)[/b] — Моб перед вами улетает
+[*][b]NumPad 0[/b] — Режим стройки вкл/выкл (мышь, колесо и 1–9 идут в Minecraft)
+[*][b]ЛКМ / ПКМ[/b] — Режим стройки: ломать, атаковать, стрелять из лука / поставить блок, использовать предмет
+[*][b]1–9, колесо[/b] — Режим стройки: слот панели
+[*][b]E[/b] — Режим стройки: инвентарь Minecraft (E или Esc закрывает)
+[*][b]F5[/b] — Minecraft в кадре вкл/выкл
+[*][b]F6[/b] — Выровнять пол + тестовые блоки перед вами
+[/list]
+
+Панель предметов: яйцо зомби, алмазный меч, арбалет (+ фейерверки во второй руке), лук, TNT, огниво, яйцо крипера, блок травы, фейерверки.
+
+[size=4][b][color=#c0473a]Настройки[/color][/b][/size]
+DeadPixel → [b]НАСТРОЙКИ[/b]: разрешение отрисовки Minecraft (по умолчанию 75 %), охотятся ли мобы на вас, воюют ли союзники с мобами. Применяется при следующем запуске Trepang2.
+
+[size=4][b][color=#c0473a]Удаление[/color][/b][/size]
+DeadPixel → [b]УСТАНОВКА → УДАЛИТЬ[/b] (или Windows «Приложения и возможности → DeadPixel»). Всё убирается, сохранённые файлы возвращаются, профиль Minecraft удаляется; ваш мир Minecraft остаётся, если вы попросите.
+
+[size=4][b][color=#c0473a]Если не работает[/color][/b][/size]
+[list]
+[*]Minecraft не видно в Trepang2: Minecraft должен открыть мир до начала уровня; F5 включает картинку. Trepang2 должна работать в DirectX 11 (по умолчанию; «В БОЙ» передаёт [font=Courier New]-dx11[/font]).
+[*]Фокус ничего не делает в самом начале симуляции боя: его шкала пуста в самой Trepang2 (заряжается убийствами).
+[*]Журналы: [font=Courier New]…\Trepang2\CPPFPS\Binaries\Win64\ue4ss\UE4SS.log[/font], [font=Courier New]…\ue4ss\Mods\T2Passthrough\history.log[/font], [font=Courier New]…\Win64\ReShade.log[/font]; Minecraft: [font=Courier New]%LOCALAPPDATA%\DeadPixel\minecraft\logs\latest.log[/font].
+[*]После обновления Trepang2: DeadPixel → УСТАНОВКА → ПОЧИНИТЬ.
+[/list]
+
+[size=4][b][color=#c0473a]Благодарности[/color][/b][/size]
+[list]
+[*][url=https://github.com/UE4SS-RE/RE-UE4SS]UE4SS[/url] (MIT) — система скриптов для Unreal Engine.
+[*][url=https://reshade.me]ReShade[/url] (BSD 3-Clause) от crosire — API дополнений, в котором работает компоновщик.
+[*][url=https://fabricmc.net]Fabric Loader и Fabric API[/url] (Apache 2.0).
+[*]Пример [i]mc-gta5-passthrough[/i] от rehan (MIT) — мод передачи Minecraft и компоновщик, на которых всё построено.
+[*]Шрифты: Chakra Petch, Share Tech Mono, Press Start 2P, Russo One, Play, PT Mono (SIL Open Font License).
+[*]Сделано с Claude (Anthropic) в Claude Code: код, установщик, графика (процедурная) и тестирование.
+[*]Фанатский проект. Не связан с Trepang Studios, Team17, Mojang Studios или Microsoft. [i]Trepang2[/i] и [i]Minecraft[/i] — товарные знаки их владельцев.
+[/list]
+
+[size=4][b][color=#c0473a]Лицензия[/color][/b][/size]
+© 2026 ImmortalSouull. Все права защищены — это [b]не open source[/b]. Мод публикуется только здесь, на GitHub, и на [url=https://www.nexusmods.com/profile/ImmortalSouull/mods]Nexus Mods[/url]. Можно играть, показывать мод в видео и стримах (указав название мода, автора ImmortalSouull и ссылку на страницу, откуда он скачан) и добавлять его в коллекции Nexus. Перезаливы, изменённые версии, переводы и использование кода — только с моего разрешения, Discord: [b]immortal_souul[/b]. Полный текст: [url=https://github.com/ImmortalSouull/DeadPixel/blob/main/LICENSE]LICENSE[/url]; чужие компоненты: [url=https://github.com/ImmortalSouull/DeadPixel/blob/main/THIRD_PARTY_NOTICES.txt]THIRD_PARTY_NOTICES.txt[/url].
+[/spoiler]
+
+[spoiler=Polski]
+[b]Minecraft Java działa obok Trepang2, a jego bloki, moby i wybuchy pojawiają się w obrazie Trepang2[/b] — na właściwej głębokości, pod interfejsem, z oświetleniem dopasowanym do sceny. Buduj osłony i patrz, jak pociski je rozgryzają, zwolnij czas Skupieniem, a Minecraft zwolni razem z Tobą, zamień ceglany dom granatem w krater, kopnij zombie przez cały pokój.
+
+[size=4][b][color=#c0473a]Co robi[/color][/b][/size]
+[list]
+[*][b]Minecraft w obrazie.[/b] Kamera Trepang2 steruje kamerą Minecrafta; klatka Minecrafta jest wkomponowana w obraz Trepang2 według bufora głębi (dodatek ReShade) i oświetlona otaczającą sceną.
+[*][b]Bullet time, block time.[/b] Skupienie (Q) zwalnia Trepang2 — a z nim świat Minecrafta: moby, lonty TNT, strzały i cząsteczki działają w skali czasu Trepang2.
+[*][b]Bloki to osłona — i się psują.[/b] Każdy blok Minecrafta jest twardy w Trepang2 (Ty i SI się o niego opieracie, pociski się zatrzymują). Twoje pociski kruszą i niszczą bloki według ich twardości: ziemia i szkło od jednego strzału, deski i kamień od kilku, żelazo od magazynka, obsydian nigdy. Strzał w TNT je podpala.
+[*][b]Granaty zostawiają kratery.[/b] Granaty odłamkowe, pociski granatnika, rakiety i miny wybuchają też w Minecrafcie.
+[*][b]TNT z Minecrafta niszczy pokoje Trepang2 — trochę.[/b] Wybuch rozrzuca meble i luźne przedmioty, wybija cienki panel ściany obok (tylko jeśli za nim jest podłoga) i zostawia ślad spalenizny. Podłogi, drzwi i obiekty fabularne zostają. Można to wyłączyć w SETTINGS.
+[*][b]Dwie gry walczą.[/b] Zombie i creepery atakują żołnierzy i kultystów Trepang2; ci odpowiadają prawdziwymi seriami. TNT, creepery, strzały i fajerwerki ranią ludzi Trepang2. Twoje kopnięcie wysyła moba w powietrze; Twoja broń zabija moby.
+[*][b]Kamuflaż (E)[/b] ukrywa Cię też przed mobami Minecrafta: przejdziesz tuż obok nich. Mob tuż przed Tobą jest rysowany półprzezroczyście.
+[*][b]Tryb budowania (NumPad 0).[/b] Mysz, kółko i 1–9 trafiają do Minecrafta: stawiaj bloki tam, gdzie patrzysz — na podłogach, biurkach, ścianach i krzesłach Trepang2 — używaj dowolnego przedmiotu; [b]E[/b] otwiera kreatywny ekwipunek Minecrafta.
+[*][b]Poziom Trepang2 w Minecrafcie.[/b] Podłogi, schody i ściany stają się niewidzialnymi barierami, więc moby chodzą po każdym poziomie. Każdy poziom dostaje własną część świata Minecrafta.
+[/list]
+
+[size=4][b][color=#c0473a]Wymagania[/color][/b][/size]
+[list]
+[*]Windows 10/11, karta graficzna, która uciągnie obie gry (sprawdzone: RTX 4050 w laptopie, 60 fps z limitem przy 1920×1200).
+[*][b]Trepang2[/b] (Steam), sprawdzone na buildzie 2484 (30 lipca 2024). Gra jednoosobowa.
+[*][b]Minecraft: Java Edition[/b] z oficjalnym Minecraft Launcherem. DeadPixel używa Minecrafta 26.3 z Fabric Loader 0.19.5 we własnym folderze gry; launcher sam pobierze grę przy pierwszym uruchomieniu.
+[/list]
+
+[size=4][b][color=#c0473a]Instalacja[/color][/b][/size]
+[list=1]
+[*]Uruchom [b]DeadPixel.exe[/b]. Sam znajdzie Trepang2 (przez Steam) i Minecraft Launcher.
+[*][b]INSTALL[/b] — instaluje wszystko (≈30 MB). Pliki, które już były w folderze Trepang2, trafiają do kopii zapasowej.
+[*][b]DEPLOY[/b] — otwiera Minecraft Launcher z wybranym profilem [i]DeadPixel[/i]: naciśnij tam [b]PLAY[/b]. Gdy Minecraft otworzy swój świat, DeadPixel uruchomi Trepang2 przez Steam.
+[*]Graj w misję lub symulację walki. Minecraft się w niej pojawi.
+[/list]
+
+Windows SmartScreen może ostrzec o nieznanym wydawcy (exe nie jest podpisany): [i]Więcej informacji → Uruchom mimo to[/i]. Niektóre antywirusy oznaczają [font=Courier New]dwmapi.dll[/font] / [font=Courier New]dxgi.dll[/font] (przez nie ładują się UE4SS i ReShade): tak działają oba narzędzia.
+
+[size=4][b][color=#c0473a]Sterowanie[/color][/b][/size]
+[list]
+[*]Klawisz
+[*][b]Strzał[/b] — Pociski niszczą bloki Minecrafta i trafiają moby Minecrafta
+[*][b]Q (Skupienie)[/b] — Minecraft zwalnia razem z Tobą
+[*][b]E (Kamuflaż)[/b] — Moby Minecrafta tracą Cię z oczu
+[*][b]PPM (Kopnięcie)[/b] — Mob przed Tobą odlatuje
+[*][b]NumPad 0[/b] — Tryb budowania wł./wył. (mysz, kółko i 1–9 trafiają do Minecrafta)
+[*][b]LPM / PPM[/b] — Tryb budowania: niszcz, atakuj, strzelaj z łuku / postaw blok, użyj przedmiotu
+[*][b]1–9, kółko[/b] — Tryb budowania: slot paska
+[*][b]E[/b] — Tryb budowania: ekwipunek Minecrafta (E lub Esc zamyka)
+[*][b]F5[/b] — Minecraft w obrazie wł./wył.
+[*][b]F6[/b] — Wyrównaj podłoże + bloki testowe przed Tobą
+[/list]
+
+Pasek: jajo zombie, diamentowy miecz, kusza (+ fajerwerki w drugiej ręce), łuk, TNT, krzesiwo, jajo creepera, blok trawy, fajerwerki.
+
+[size=4][b][color=#c0473a]Ustawienia[/color][/b][/size]
+DeadPixel → [b]SETTINGS[/b]: rozdzielczość renderowania Minecrafta (domyślnie 75 %), czy moby na Ciebie polują, czy sojusznicy też walczą z mobami. Stosowane przy następnym uruchomieniu Trepang2.
+
+[size=4][b][color=#c0473a]Odinstalowanie[/color][/b][/size]
+DeadPixel → [b]INSTALL → UNINSTALL[/b] (lub Windows [i]Aplikacje i funkcje → DeadPixel[/i]). Wszystko znika, pliki z kopii zapasowej wracają, profil Minecrafta jest usuwany; Twój świat Minecrafta zostaje, jeśli o to poprosisz.
+
+[size=4][b][color=#c0473a]Rozwiązywanie problemów[/color][/b][/size]
+[list]
+[*]Nie widać Minecrafta w Trepang2: Minecraft musi być w swoim świecie, zanim zaczniesz poziom; F5 przełącza obraz. Trepang2 musi działać w DirectX 11 (domyślnie; DEPLOY przekazuje [font=Courier New]-dx11[/font]).
+[*]Skupienie nic nie robi na samym początku symulacji walki: jego pasek jest pusty w samej Trepang2 (ładują go zabójstwa).
+[*]Logi: [font=Courier New]…\Trepang2\CPPFPS\Binaries\Win64\ue4ss\UE4SS.log[/font], [font=Courier New]…\ue4ss\Mods\T2Passthrough\history.log[/font], [font=Courier New]…\Win64\ReShade.log[/font]; Minecraft: [font=Courier New]%LOCALAPPDATA%\DeadPixel\minecraft\logs\latest.log[/font].
+[*]Po aktualizacji Trepang2: DeadPixel → INSTALL → REPAIR.
+[/list]
+
+[size=4][b][color=#c0473a]Podziękowania[/color][/b][/size]
+[list]
+[*][url=https://github.com/UE4SS-RE/RE-UE4SS]UE4SS[/url] (MIT) — system skryptów dla Unreal Engine.
+[*][url=https://reshade.me]ReShade[/url] (BSD 3-Clause) autorstwa crosire — API dodatków, w którym działa kompozytor.
+[*][url=https://fabricmc.net]Fabric Loader i Fabric API[/url] (Apache 2.0).
+[*]Przykład [i]mc-gta5-passthrough[/i] autorstwa rehan (MIT) — mod przekazywania Minecrafta i kompozytor, na których to zbudowano.
+[*]Czcionki: Chakra Petch, Share Tech Mono, Press Start 2P, Russo One, Play, PT Mono (SIL Open Font License).
+[*]Zrobione z Claude (Anthropic) w Claude Code: kod, instalator, grafika (proceduralna) i testy.
+[*]Projekt fanowski. Niezwiązany z Trepang Studios, Team17, Mojang Studios ani Microsoft. [i]Trepang2[/i] i [i]Minecraft[/i] to znaki towarowe ich właścicieli.
+[/list]
+
+Tłumaczenie przygotowane przy pomocy AI.
+
+[size=4][b][color=#c0473a]Licencja[/color][/b][/size]
+© 2026 ImmortalSouull. Wszelkie prawa zastrzeżone — ten mod [b]nie jest open source[/b]. Publikuję go tylko tutaj, na GitHubie, i na [url=https://www.nexusmods.com/profile/ImmortalSouull/mods]Nexus Mods[/url]. Możesz w niego grać, pokazywać go w filmach i na streamach (podając nazwę moda, autora ImmortalSouull i link do strony, z której go pobrano) oraz dodawać go do kolekcji Nexus. Ponowne wrzucanie, zmienione wersje, tłumaczenia i używanie kodu wymagają mojej zgody — Discord: [b]immortal_souul[/b]. Pełne warunki: [url=https://github.com/ImmortalSouull/DeadPixel/blob/main/LICENSE]LICENSE[/url]; komponenty innych autorów: [url=https://github.com/ImmortalSouull/DeadPixel/blob/main/THIRD_PARTY_NOTICES.txt]THIRD_PARTY_NOTICES.txt[/url].
+[/spoiler]
+
+[center][color=#9a948e]Official pages: [url=https://github.com/ImmortalSouull/DeadPixel]GitHub[/url] · more mods: [url=https://www.nexusmods.com/profile/ImmortalSouull/mods]ImmortalSouull[/url][/color][/center]
