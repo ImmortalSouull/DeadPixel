@@ -1,4 +1,12 @@
-# DeadPixel — Trepang2 × Minecraft
+<!-- header:start -->
+<p align="center"><img src="docs/images/banner.png" alt="DeadPixel" width="100%"></p>
+
+<p align="center">
+  <a href="https://github.com/ImmortalSouull/DeadPixel/releases/latest"><img alt="Download" src="https://img.shields.io/github/v/release/ImmortalSouull/DeadPixel?style=for-the-badge&color=7a2420&label=version"></a>
+  <img alt="Game" src="https://img.shields.io/badge/game-Trepang2%20x%20Minecraft-26262c?style=for-the-badge">
+  <a href="https://github.com/ImmortalSouull"><img alt="Author" src="https://img.shields.io/badge/by-ImmortalSouull-26262c?style=for-the-badge"></a>
+</p>
+<!-- header:end -->
 
 [English](README.md) · **Русский** · [Polski](README.pl.md)
 
