@@ -77,6 +77,8 @@ trawy, fajerwerki.
 DeadPixel → **SETTINGS**: rozdzielczość renderowania Minecrafta (domyślnie 75 %), czy moby na Ciebie polują, czy
 sojusznicy też walczą z mobami. Stosowane przy następnym uruchomieniu Trepang2.
 
+**Raporty awarii:** po grze launcher sprawdza, czy gra albo Minecraft się nie wysypały, i wysyła autorowi krótki raport (treść błędu i stos wywołań, bez danych osobowych). USTAWIENIA → „Send crash reports” wyłącza.
+
 ## Odinstalowanie
 DeadPixel → **INSTALL → UNINSTALL** (lub Windows *Aplikacje i funkcje → DeadPixel*). Wszystko znika, pliki z kopii
 zapasowej wracają, profil Minecrafta jest usuwany; Twój świat Minecrafta zostaje, jeśli o to poprosisz.

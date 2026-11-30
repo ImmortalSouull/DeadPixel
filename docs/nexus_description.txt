@@ -50,6 +50,8 @@ Hotbar: zombie egg, diamond sword, crossbow (+ fireworks in the off hand), bow, 
 [size=4][b][color=#c0473a]Settings[/color][/b][/size]
 DeadPixel → [b]SETTINGS[/b]: Minecraft's render resolution (75 % by default), whether mobs hunt you, whether allies fight mobs too. Applied the next time Trepang2 starts.
 
+[b]Crash reports:[/b] after you play, the launcher checks whether the game or Minecraft crashed and sends the author a short report (error text and call stack, no personal data). SETTINGS → "Send crash reports" turns it off.
+
 [size=4][b][color=#c0473a]Uninstall[/color][/b][/size]
 DeadPixel → [b]INSTALL → UNINSTALL[/b] (or Windows [i]Apps & features → DeadPixel[/i]). Everything goes, the backed-up files go back, the Minecraft profile is removed; your Minecraft world is kept if you ask it to.
 
@@ -127,6 +129,8 @@ Windows SmartScreen может предупредить о неизвестно�
 
 [size=4][b][color=#c0473a]Настройки[/color][/b][/size]
 DeadPixel → [b]НАСТРОЙКИ[/b]: разрешение отрисовки Minecraft (по умолчанию 75 %), охотятся ли мобы на вас, воюют ли союзники с мобами. Применяется при следующем запуске Trepang2.
+
+[b]Отчёты о вылетах:[/b] после игры лаунчер проверяет, не вылетали ли игра или Minecraft, и отправляет автору короткий отчёт (текст ошибки и стек вызовов, без личных данных). НАСТРОЙКИ → «Отправлять отчёты о вылетах» отключает.
 
 [size=4][b][color=#c0473a]Удаление[/color][/b][/size]
 DeadPixel → [b]УСТАНОВКА → УДАЛИТЬ[/b] (или Windows «Приложения и возможности → DeadPixel»). Всё убирается, сохранённые файлы возвращаются, профиль Minecraft удаляется; ваш мир Minecraft остаётся, если вы попросите.
@@ -206,6 +210,8 @@ Pasek: jajo zombie, diamentowy miecz, kusza (+ fajerwerki w drugiej ręce), łuk
 
 [size=4][b][color=#c0473a]Ustawienia[/color][/b][/size]
 DeadPixel → [b]SETTINGS[/b]: rozdzielczość renderowania Minecrafta (domyślnie 75 %), czy moby na Ciebie polują, czy sojusznicy też walczą z mobami. Stosowane przy następnym uruchomieniu Trepang2.
+
+[b]Raporty awarii:[/b] po grze launcher sprawdza, czy gra albo Minecraft się nie wysypały, i wysyła autorowi krótki raport (treść błędu i stos wywołań, bez danych osobowych). USTAWIENIA → „Send crash reports” wyłącza.
 
 [size=4][b][color=#c0473a]Odinstalowanie[/color][/b][/size]
 DeadPixel → [b]INSTALL → UNINSTALL[/b] (lub Windows [i]Aplikacje i funkcje → DeadPixel[/i]). Wszystko znika, pliki z kopii zapasowej wracają, profil Minecrafta jest usuwany; Twój świat Minecrafta zostaje, jeśli o to poprosisz.

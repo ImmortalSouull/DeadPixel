@@ -2,6 +2,16 @@
 
 **Русский** · [English](#english)
 
+## 1.1.2 — 2026-11-30
+**Новое:** отчёты о вылетах. После игры лаунчер проверяет, не вылетали ли Trepang2 или Minecraft, и отправляет автору
+короткий отчёт (текст ошибки и стек, без личных данных). Отключается в НАСТРОЙКАХ → «Отправлять отчёты о вылетах».
+Новая лицензия: все права защищены, скачивать только с GitHub и Nexus Mods. Игровая часть мода не менялась (как в 1.1.1).
+
+## 1.1.2 — 2026-11-30
+**New:** crash reports. After you play, the launcher checks whether Trepang2 or Minecraft crashed and sends the author a
+short report (error text and call stack, no personal data). Turn it off in SETTINGS → "Send crash reports".
+New license: all rights reserved, downloads only from GitHub and Nexus Mods. The in-game part is the same as 1.1.1.
+
 ## 1.1.1 — 2026-10-08
 Обновитесь с 1.1.0: там Trepang2 мог вылететь при загрузке уровня.
 

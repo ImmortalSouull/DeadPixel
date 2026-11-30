@@ -72,6 +72,8 @@ grass block, fireworks.
 DeadPixel → **SETTINGS**: Minecraft's render resolution (75 % by default), whether mobs hunt you, whether allies fight
 mobs too. Applied the next time Trepang2 starts.
 
+**Crash reports:** after you play, the launcher checks whether the game or Minecraft crashed and sends the author a short report (error text and call stack, no personal data). SETTINGS → "Send crash reports" turns it off.
+
 ## Uninstall
 DeadPixel → **INSTALL → UNINSTALL** (or Windows *Apps & features → DeadPixel*). Everything goes, the backed-up files go
 back, the Minecraft profile is removed; your Minecraft world is kept if you ask it to.
