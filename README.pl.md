@@ -9,7 +9,7 @@
 </p>
 <!-- header:end -->
 
-[English](README.md) · [Русский](README.ru.md) · **Polski**
+[English](README.md) · [Русский](README.ru.md) · **Polski** · [Deutsch](README.de.md) · [Español](README.es.md) · [Português (BR)](README.pt-BR.md) · [简体中文](README.zh-CN.md)
 
 **Minecraft Java działa obok Trepang2, a jego bloki, moby i wybuchy pojawiają się w obrazie Trepang2** — na właściwej
 głębokości, pod interfejsem, z oświetleniem dopasowanym do sceny. Buduj osłony i patrz, jak pociski je rozgryzają,

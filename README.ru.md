@@ -9,7 +9,7 @@
 </p>
 <!-- header:end -->
 
-[English](README.md) · **Русский** · [Polski](README.pl.md)
+[English](README.md) · **Русский** · [Polski](README.pl.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português (BR)](README.pt-BR.md) · [简体中文](README.zh-CN.md)
 
 **Minecraft Java работает рядом с Trepang2, и его блоки, мобы и взрывы появляются прямо в кадре Trepang2** — на
 правильной глубине, под интерфейсом, с подстроенным под сцену светом. Стройте укрытия и смотрите, как их крошат пули;

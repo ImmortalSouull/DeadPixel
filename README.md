@@ -9,7 +9,7 @@
 </p>
 <!-- header:end -->
 
-**English** · [Русский](README.ru.md) · [Polski](README.pl.md)
+**English** · [Русский](README.ru.md) · [Polski](README.pl.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português (BR)](README.pt-BR.md) · [简体中文](README.zh-CN.md)
 
 **Minecraft Java runs alongside Trepang2, and its blocks, mobs and explosions appear inside Trepang2's picture** — at
 the right depth, under the HUD, lit to match the scene. Build cover and watch it get chewed apart by gunfire, slow
