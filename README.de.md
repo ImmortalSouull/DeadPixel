@@ -78,6 +78,14 @@ einen kurzen Bericht (Fehlertext und Aufrufstapel, keine persönlichen Daten). S
 DeadPixel → **INSTALL → UNINSTALL** (oder Windows *Apps & Features → DeadPixel*). Alles wird entfernt, gesicherte Dateien
 kommen zurück, das Minecraft-Profil wird gelöscht; deine Minecraft-Welt bleibt, wenn du das willst.
 
+## Zusammen mit Trepang2 Co-op
+DeadPixel und [Trepang2 Co-op](https://github.com/ImmortalSouull/trepang2-coop) (1.0.29 oder neuer) lassen sich in beliebiger Reihenfolge ins selbe Spiel
+installieren. Sie teilen sich ein UE4SS, jeder Installer fügt nur seine eigenen Einstellungen hinzu, und wenn du eine
+der beiden Mods deinstallierst, läuft die andere weiter. Die Installation von DeadPixel 1.1.3 über 1.1.x repariert
+außerdem eine Trepang2-Co-op-Installation, die 1.1.2 abgeschaltet hatte.
+- In einer Koop-Sitzung schaltet sich DeadPixel vorerst selbst ab (Koop-Unterstützung ist in Arbeit; im Einzelspieler läuft alles wie gewohnt).
+- F6 und F7 sind in beiden Mods belegt, ein Tastendruck löst also beide aus.
+
 ## Fehlerbehebung
 - Kein Minecraft in Trepang2: Minecraft muss in seiner Welt sein, bevor du ein Level startest; F5 schaltet das Bild um.
   Trepang2 muss mit DirectX 11 laufen (Standard; DEPLOY übergibt `-dx11`).

@@ -69,6 +69,12 @@ SETTINGS →“Send crash reports”可以关闭。
 DeadPixel → **INSTALL → UNINSTALL**（或 Windows *应用和功能 → DeadPixel*）。所有内容都会删除，备份的文件会还原，Minecraft 配置会被移除；
 如果你要求，你的 Minecraft 世界会保留。
 
+## 与 Trepang2 Co-op 一起使用
+DeadPixel 和 [Trepang2 Co-op](https://github.com/ImmortalSouull/trepang2-coop)（1.0.29 或更新）可以按任意顺序装进同一个游戏。它们共用同一个 UE4SS，每个安装程序只添加自己的设置，
+卸载其中一个不会影响另一个。在 1.1.x 上安装 DeadPixel 1.1.3 还会修复被 1.1.2 关掉的 Trepang2 Co-op。
+- 在联机会话中 DeadPixel 暂时会自动关闭（联机支持正在开发中；单人游戏一切照常）。
+- F6 和 F7 在两个模组里都有功能，按一次会同时触发两边。
+
 ## 疑难解答
 - Trepang2 里看不到 Minecraft：开始关卡前 Minecraft 必须已进入世界；F5 切换画面。Trepang2 必须使用 DirectX 11 运行（默认；DEPLOY 会传入 `-dx11`）。
 - 战斗模拟刚开始时专注没反应：Trepang2 本身的专注条一开始是空的（击杀会充能）。

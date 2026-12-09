@@ -55,6 +55,13 @@ DeadPixel → [b]SETTINGS[/b]: Minecraft's render resolution (75 % by default), 
 [size=4][b][color=#c0473a]Uninstall[/color][/b][/size]
 DeadPixel → [b]INSTALL → UNINSTALL[/b] (or Windows [i]Apps & features → DeadPixel[/i]). Everything goes, the backed-up files go back, the Minecraft profile is removed; your Minecraft world is kept if you ask it to.
 
+[size=4][b][color=#c0473a]With Trepang2 Co-op[/color][/b][/size]
+DeadPixel and [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url] (1.0.29 or newer) can be installed into the same game in either order. They share one UE4SS, each installer only adds its own settings, and uninstalling one keeps the other working. Installing DeadPixel 1.1.3 over 1.1.x also repairs a Trepang2 Co-op install that 1.1.2 switched off.
+[list]
+[*]Inside a co-op session DeadPixel switches itself off for now (co-op support is being built; single player works as usual).
+[*]F6 and F7 are bound by both mods, so one press triggers both.
+[/list]
+
 [size=4][b][color=#c0473a]Troubleshooting[/color][/b][/size]
 [list]
 [*]Nothing of Minecraft in Trepang2: Minecraft must be in its world before you start a level; F5 toggles the picture. Trepang2 must run in DirectX 11 (its default; DEPLOY passes [font=Courier New]-dx11[/font]).
@@ -134,6 +141,13 @@ DeadPixel → [b]НАСТРОЙКИ[/b]: разрешение отрисовки
 
 [size=4][b][color=#c0473a]Удаление[/color][/b][/size]
 DeadPixel → [b]УСТАНОВКА → УДАЛИТЬ[/b] (или Windows «Приложения и возможности → DeadPixel»). Всё убирается, сохранённые файлы возвращаются, профиль Minecraft удаляется; ваш мир Minecraft остаётся, если вы попросите.
+
+[size=4][b][color=#c0473a]Вместе с Trepang2 Co-op[/color][/b][/size]
+DeadPixel и [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url] (1.0.29 или новее) ставятся в одну игру в любом порядке. У них общий UE4SS, каждый установщик добавляет только свои настройки, а удаление одного мода не ломает другой. Установка DeadPixel 1.1.3 поверх 1.1.x заодно чинит Trepang2 Co-op, который выключила версия 1.1.2.
+[list]
+[*]В кооп-сессии DeadPixel пока выключается сам (поддержку кооператива ещё делаем; в одиночной игре всё как обычно).
+[*]F6 и F7 заняты в обоих модах, поэтому одно нажатие срабатывает в обоих.
+[/list]
 
 [size=4][b][color=#c0473a]Если не работает[/color][/b][/size]
 [list]
@@ -216,6 +230,13 @@ DeadPixel → [b]SETTINGS[/b]: rozdzielczość renderowania Minecrafta (domyśln
 [size=4][b][color=#c0473a]Odinstalowanie[/color][/b][/size]
 DeadPixel → [b]INSTALL → UNINSTALL[/b] (lub Windows [i]Aplikacje i funkcje → DeadPixel[/i]). Wszystko znika, pliki z kopii zapasowej wracają, profil Minecrafta jest usuwany; Twój świat Minecrafta zostaje, jeśli o to poprosisz.
 
+[size=4][b][color=#c0473a]Razem z Trepang2 Co-op[/color][/b][/size]
+DeadPixel i [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url] (1.0.29 lub nowszy) można zainstalować w tej samej grze w dowolnej kolejności. Korzystają z jednego UE4SS, każdy instalator dodaje tylko własne ustawienia, a odinstalowanie jednego moda nie psuje drugiego. Instalacja DeadPixel 1.1.3 na wersję 1.1.x naprawia też Trepang2 Co-op, który wyłączyła wersja 1.1.2.
+[list]
+[*]W sesji kooperacji DeadPixel na razie sam się wyłącza (obsługa kooperacji jest w przygotowaniu; w grze jednoosobowej wszystko działa jak zwykle).
+[*]F6 i F7 są zajęte w obu modach, więc jedno naciśnięcie działa w obu.
+[/list]
+
 [size=4][b][color=#c0473a]Rozwiązywanie problemów[/color][/b][/size]
 [list]
 [*]Nie widać Minecrafta w Trepang2: Minecraft musi być w swoim świecie, zanim zaczniesz poziom; F5 przełącza obraz. Trepang2 musi działać w DirectX 11 (domyślnie; DEPLOY przekazuje [font=Courier New]-dx11[/font]).
@@ -297,6 +318,13 @@ DeadPixel → [b]SETTINGS[/b]: Renderauflösung von Minecraft (Standard 75 %), o
 [size=4][b][color=#c0473a]Deinstallieren[/color][/b][/size]
 DeadPixel → [b]INSTALL → UNINSTALL[/b] (oder Windows [i]Apps & Features → DeadPixel[/i]). Alles wird entfernt, gesicherte Dateien kommen zurück, das Minecraft-Profil wird gelöscht; deine Minecraft-Welt bleibt, wenn du das willst.
 
+[size=4][b][color=#c0473a]Zusammen mit Trepang2 Co-op[/color][/b][/size]
+DeadPixel und [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url] (1.0.29 oder neuer) lassen sich in beliebiger Reihenfolge ins selbe Spiel installieren. Sie teilen sich ein UE4SS, jeder Installer fügt nur seine eigenen Einstellungen hinzu, und wenn du eine der beiden Mods deinstallierst, läuft die andere weiter. Die Installation von DeadPixel 1.1.3 über 1.1.x repariert außerdem eine Trepang2-Co-op-Installation, die 1.1.2 abgeschaltet hatte.
+[list]
+[*]In einer Koop-Sitzung schaltet sich DeadPixel vorerst selbst ab (Koop-Unterstützung ist in Arbeit; im Einzelspieler läuft alles wie gewohnt).
+[*]F6 und F7 sind in beiden Mods belegt, ein Tastendruck löst also beide aus.
+[/list]
+
 [size=4][b][color=#c0473a]Fehlerbehebung[/color][/b][/size]
 [list]
 [*]Kein Minecraft in Trepang2: Minecraft muss in seiner Welt sein, bevor du ein Level startest; F5 schaltet das Bild um. Trepang2 muss mit DirectX 11 laufen (Standard; DEPLOY übergibt [font=Courier New]-dx11[/font]).
@@ -371,6 +399,13 @@ DeadPixel → [b]SETTINGS[/b]: resolución de render de Minecraft (75 % por defe
 
 [size=4][b][color=#c0473a]Desinstalar[/color][/b][/size]
 DeadPixel → [b]INSTALL → UNINSTALL[/b] (o Windows [i]Aplicaciones → DeadPixel[/i]). Se quita todo, los archivos respaldados vuelven y se borra el perfil de Minecraft; tu mundo de Minecraft se conserva si lo pides.
+
+[size=4][b][color=#c0473a]Con Trepang2 Co-op[/color][/b][/size]
+DeadPixel y [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url] (1.0.29 o posterior) se pueden instalar en el mismo juego en cualquier orden. Comparten un mismo UE4SS, cada instalador solo añade sus propios ajustes y desinstalar uno no estropea el otro. Instalar DeadPixel 1.1.3 sobre la 1.1.x también repara una instalación de Trepang2 Co-op que la 1.1.2 había desactivado.
+[list]
+[*]En una partida cooperativa, DeadPixel por ahora se desactiva solo (el soporte cooperativo está en desarrollo; en solitario todo funciona como siempre).
+[*]F6 y F7 están asignadas en los dos mods, así que una pulsación activa ambos.
+[/list]
 
 [size=4][b][color=#c0473a]Solución de problemas[/color][/b][/size]
 [list]
@@ -447,6 +482,13 @@ DeadPixel → [b]SETTINGS[/b]: resolução de renderização do Minecraft (75% p
 [size=4][b][color=#c0473a]Desinstalar[/color][/b][/size]
 DeadPixel → [b]INSTALL → UNINSTALL[/b] (ou Windows [i]Aplicativos → DeadPixel[/i]). Tudo sai, os arquivos com backup voltam e o perfil do Minecraft é removido; seu mundo do Minecraft fica, se você pedir.
 
+[size=4][b][color=#c0473a]Com o Trepang2 Co-op[/color][/b][/size]
+O DeadPixel e o [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url] (1.0.29 ou mais novo) podem ser instalados no mesmo jogo em qualquer ordem. Eles compartilham um único UE4SS, cada instalador só adiciona as próprias configurações e desinstalar um não quebra o outro. Instalar o DeadPixel 1.1.3 por cima da 1.1.x também conserta uma instalação do Trepang2 Co-op que a 1.1.2 tinha desativado.
+[list]
+[*]Numa sessão co-op, o DeadPixel por enquanto se desliga sozinho (o suporte a co-op está em desenvolvimento; no modo solo tudo funciona como sempre).
+[*]F6 e F7 são usadas pelos dois mods, então um só toque aciona os dois.
+[/list]
+
 [size=4][b][color=#c0473a]Solução de problemas[/color][/b][/size]
 [list]
 [*]Nada do Minecraft no Trepang2: o Minecraft precisa estar no mundo antes de você iniciar uma fase; F5 liga a imagem. O Trepang2 precisa rodar em DirectX 11 (o padrão; o DEPLOY passa [font=Courier New]-dx11[/font]).
@@ -521,6 +563,13 @@ DeadPixel → [b]SETTINGS[/b]：Minecraft 的渲染分辨率（默认 75%）、�
 
 [size=4][b][color=#c0473a]卸载[/color][/b][/size]
 DeadPixel → [b]INSTALL → UNINSTALL[/b]（或 Windows [i]应用和功能 → DeadPixel[/i]）。所有内容都会删除，备份的文件会还原，Minecraft 配置会被移除； 如果你要求，你的 Minecraft 世界会保留。
+
+[size=4][b][color=#c0473a]与 Trepang2 Co-op 一起使用[/color][/b][/size]
+DeadPixel 和 [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url]（1.0.29 或更新）可以按任意顺序装进同一个游戏。它们共用同一个 UE4SS，每个安装程序只添加自己的设置， 卸载其中一个不会影响另一个。在 1.1.x 上安装 DeadPixel 1.1.3 还会修复被 1.1.2 关掉的 Trepang2 Co-op。
+[list]
+[*]在联机会话中 DeadPixel 暂时会自动关闭（联机支持正在开发中；单人游戏一切照常）。
+[*]F6 和 F7 在两个模组里都有功能，按一次会同时触发两边。
+[/list]
 
 [size=4][b][color=#c0473a]疑难解答[/color][/b][/size]
 [list]

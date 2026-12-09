@@ -2,6 +2,28 @@
 
 **Русский** · [English](#english)
 
+## 1.1.3 — 2026-12-09
+**Новое:** DeadPixel и Trepang2 Co-op (1.0.29 или новее) ставятся в одну игру в любом порядке. Оба мода теперь
+используют одну и ту же сборку UE4SS (v3.0.1-1218-g560411f1, ту же, что в Trepang2 Co-op). Установщик никогда не
+заменяет более новый UE4SS более старым, добавляет только свою строку в `mods.txt` и свои ключи в
+`UE4SS-settings.ini` и не трогает чужие. При удалении DeadPixel UE4SS остаётся, пока им пользуется Trepang2 Co-op.
+**Исправлено:** DeadPixel 1.1.2 заменял UE4SS и `mods.txt` и тем самым выключал Trepang2 Co-op. Установка 1.1.3
+поверх 1.1.x сама возвращает Trepang2 Co-op в строй. Игровая часть мода не менялась, она просто работает на новом UE4SS.
+**Известные проблемы:** в кооп-сессии Trepang2 Co-op DeadPixel пока выключается сам (поддержку кооператива ещё
+делаем, в одиночной игре всё работает). Клавиши F6 и F7 заняты в обоих модах, поэтому одно нажатие срабатывает
+в обоих.
+
+## 1.1.3 — 2026-12-09
+**New:** DeadPixel and Trepang2 Co-op (1.0.29 or newer) can be installed into the same game in either order. Both
+mods now use the same UE4SS build (v3.0.1-1218-g560411f1, the one Trepang2 Co-op ships). The installer never
+replaces a newer UE4SS with an older one, adds only its own line to `mods.txt` and its own keys to
+`UE4SS-settings.ini`, and leaves the other mod's alone. Uninstalling DeadPixel keeps UE4SS while Trepang2 Co-op
+still uses it.
+**Fixed:** DeadPixel 1.1.2 replaced UE4SS and `mods.txt` and so switched Trepang2 Co-op off. Installing 1.1.3 over
+1.1.x brings Trepang2 Co-op back by itself. The in-game part of the mod is unchanged; it now runs on the newer UE4SS.
+**Known issues:** inside a Trepang2 Co-op session DeadPixel switches itself off for now (co-op support is being
+built; single player works as before). F6 and F7 are bound by both mods, so one press triggers both.
+
 ## 1.1.2 — 2026-11-30
 **Новое:** отчёты о вылетах. После игры лаунчер проверяет, не вылетали ли Trepang2 или Minecraft, и отправляет автору
 короткий отчёт (текст ошибки и стек, без личных данных). Отключается в НАСТРОЙКАХ → «Отправлять отчёты о вылетах».
