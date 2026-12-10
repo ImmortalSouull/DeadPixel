@@ -124,13 +124,20 @@ Trepang2 Co-op.
 archivo con SAVE y REPAIR, así que ajústalo de nuevo después (o pon `"partner_mob_damage"` en
 `%LOCALAPPDATA%\DeadPixel\state.json`).
 
+**Explosiones de Minecraft y jugadores (anfitrión o en solitario, opcional):** `tnt_hurts_players=1` en la sección
+`[deadpixel]` del mismo config.ini (por defecto `0` = desactivado, como antes) hace que las explosiones de TNT y de
+creepers de Minecraft te hieran a ti y a los compañeros cercanos (más o menos la mitad que a un enemigo; las paredes y
+los bloques protegen). El launcher guarda el ajuste en `state.json` (`"tnt_hurts_players": true`) y lo escribe en
+config.ini con SAVE y REPAIR, así que ponlo ahí para que se conserve.
+
 **Limitaciones conocidas**
 - Partidas en modo Steam: todavía no (usa el modo IP o una VPN).
-- Probado con 4 jugadores en un solo PC, en mapas de Horda. Las sesiones largas por internet y los niveles de campaña
-  apenas se han probado: cuéntanos lo que encuentres.
-- Las explosiones de Minecraft no hieren a los compañeros, y la armadura de un compañero no amortigua los golpes de las
-  criaturas (solo cuenta la vida, como con las balas enemigas en Trepang2 Co-op).
-- Aún no se ha comprobado si las flechas de un compañero alcanzan a los enemigos de Trepang2.
+- Probado con 4 jugadores en un solo PC en mapas de Horda y con 2 en un nivel de campaña (reinicio incluido). Las
+  sesiones largas por internet y el resto de la campaña apenas se han probado: cuéntanos lo que encuentres.
+- La armadura de un compañero no amortigua los golpes de las criaturas ni las explosiones (solo cuenta la vida, como
+  con las balas enemigas en Trepang2 Co-op).
+- Las flechas de Minecraft de un compañero alcanzan a los enemigos de Trepang2 (comprobado), pero la muerte se le
+  atribuye al anfitrión.
 
 ## Solución de problemas
 - No se ve Minecraft en Trepang2: Minecraft debe estar en su mundo antes de empezar un nivel; F5 activa la imagen.

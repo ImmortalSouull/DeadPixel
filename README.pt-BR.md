@@ -121,13 +121,19 @@ interface do jogo, Ctrl+F10 grava um trace de quadros no log (para relatar bugs)
 0–200, padrão 100) ajusta o dano dos mobs aos parceiros. O launcher reescreve esse arquivo no SAVE e no REPAIR, então
 ajuste de novo depois deles (ou defina `"partner_mob_damage"` em `%LOCALAPPDATA%\DeadPixel\state.json`).
 
+**Explosões do Minecraft e jogadores (host ou solo, opcional):** `tnt_hurts_players=1` na seção `[deadpixel]` do mesmo
+config.ini (padrão `0` = desligado, como antes) faz as explosões de TNT e de creepers do Minecraft ferirem você e os
+parceiros por perto (cerca de metade do que um inimigo leva; paredes e blocos protegem). O launcher guarda o ajuste no
+`state.json` (`"tnt_hurts_players": true`) e o grava no config.ini no SAVE e no REPAIR, então defina lá para ele
+ficar.
+
 **Limitações conhecidas**
 - Sessões no modo Steam: ainda não (use o modo IP ou uma VPN).
-- Testado com 4 jogadores num só PC, em mapas de Horda. Sessões longas pela internet e fases da campanha ainda foram
-  pouco testadas: conte para a gente o que encontrar.
-- Explosões do Minecraft não ferem os parceiros, e a armadura de um parceiro não reduz os golpes dos mobs (só a vida
-  conta, como com as balas inimigas no Trepang2 Co-op).
-- Ainda não foi verificado se as flechas de um parceiro acertam os inimigos do Trepang2.
+- Testado com 4 jogadores num só PC em mapas de Horda e com 2 numa fase da campanha (incluindo um reinício). Sessões
+  longas pela internet e o resto da campanha ainda foram pouco testados: conte para a gente o que encontrar.
+- A armadura de um parceiro não reduz os golpes dos mobs nem as explosões (só a vida conta, como com as balas inimigas
+  no Trepang2 Co-op).
+- As flechas do Minecraft de um parceiro acertam os inimigos do Trepang2 (verificado), mas a morte conta para o host.
 
 ## Solução de problemas
 - Nada do Minecraft no Trepang2: o Minecraft precisa estar no mundo antes de você iniciar uma fase; F5 liga a imagem.

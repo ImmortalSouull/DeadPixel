@@ -2,6 +2,17 @@
 
 **Русский** · [English](#english)
 
+## 1.2.1 — 2026-12-10
+**Новое (по желанию, выключено по умолчанию):** `tnt_hurts_players=1` в разделе `[deadpixel]` файла config.ini
+(`…\Win64\ue4ss\Mods\T2Passthrough\config.ini`): взрывы TNT и криперов Minecraft ранят игрока (хоста или в одиночной
+игре) и напарников рядом со взрывом — примерно вдвое слабее, чем врагов, с ослаблением к краю взрыва. Напарники теряют
+здоровье через Trepang2 Co-op. Лаунчер хранит настройку в `state.json` (`"tnt_hurts_players": true`) и записывает её в
+config.ini при «СОХРАНИТЬ» и «ПОЧИНИТЬ». Без неё всё как в 1.2.0.
+**Изменено:** блоки Minecraft (как и стены Trepang2) закрывают игроков от этих взрывов.
+**Проверено в кооперативе:** стрелы Minecraft напарника попадают по врагам Trepang2 (одно попадание, без двойного
+счёта; убийство засчитывается хосту); каждый напарник стреляет по мобам втроём и вчетвером; уровень кампании
+KillCultists вдвоём, включая перезапуск уровня игрой.
+
 ## 1.2.0 — 2026-12-10
 **Новое: кооператив с Trepang2 Co-op, до 4 игроков.** Нужны DeadPixel 1.2.0+ и Trepang2 Co-op 1.0.31+ у каждого
 игрока, режим IP или VPN (Radmin VPN, ZeroTier); хост открывает TCP 25565 (вместе с UDP 7777 для Trepang2 Co-op).
@@ -35,6 +46,17 @@ Minecraft не ранят напарников, броня напарника н
 **Известные проблемы:** в кооп-сессии Trepang2 Co-op DeadPixel пока выключается сам (поддержку кооператива ещё
 делаем, в одиночной игре всё работает). Клавиши F6 и F7 заняты в обоих модах, поэтому одно нажатие срабатывает
 в обоих.
+
+## 1.2.1 — 2026-12-10
+**New (optional, off by default):** `tnt_hurts_players=1` in the `[deadpixel]` section of config.ini
+(`…\Win64\ue4ss\Mods\T2Passthrough\config.ini`): Minecraft's TNT and creeper blasts hurt the player (the host, or
+you in single player) and the partners near the blast: about half of what an enemy takes, less towards the edge.
+Partners lose health through Trepang2 Co-op. The launcher keeps the setting in `state.json`
+(`"tnt_hurts_players": true`) and writes it into config.ini on SAVE and REPAIR. Without it everything is as in 1.2.0.
+**Changed:** Minecraft's blocks (like Trepang2's walls) shield players from those blasts.
+**Checked in co-op:** a partner's Minecraft arrows hit Trepang2's enemies (one hit, no double count; the kill counts
+for the host); every partner shoots mobs at 3 and 4 players; the campaign level KillCultists at 2 players, including a
+level restart by the game.
 
 ## 1.2.0 — 2026-12-10
 **New: co-op with Trepang2 Co-op, up to 4 players.** Every player needs DeadPixel 1.2.0+ and Trepang2 Co-op 1.0.31+,

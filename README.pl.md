@@ -130,13 +130,19 @@ Co-op.
 i REPAIR, więc potem ustaw wartość ponownie (albo ustaw `"partner_mob_damage"` w
 `%LOCALAPPDATA%\DeadPixel\state.json`).
 
+**Wybuchy Minecrafta a gracze (host lub gra solo, opcjonalnie):** `tnt_hurts_players=1` w sekcji `[deadpixel]` tego
+samego config.ini (domyślnie `0` = wyłączone, jak dotąd) sprawia, że wybuchy TNT i creeperów z Minecrafta ranią ciebie
+i partnerów w pobliżu wybuchu (mniej więcej o połowę słabiej niż wrogów; ściany i bloki osłaniają). Launcher trzyma to
+ustawienie w `state.json` (`"tnt_hurts_players": true`) i zapisuje je do config.ini przy SAVE i REPAIR, więc ustaw je
+tam, żeby zostało.
+
 **Znane ograniczenia**
 - Sesje w trybie Steam: jeszcze nie (użyj trybu IP albo VPN).
-- Sprawdzone z 4 graczami na jednym PC, na mapach Hordy. Długie sesje przez internet i poziomy kampanii są na razie
-  słabo przetestowane: zgłaszaj, proszę, co znajdziesz.
-- Wybuchy w Minecrafcie nie ranią partnerów, a pancerz partnera nie łagodzi ciosów mobów (liczy się tylko zdrowie, tak
-  jak przy pociskach wrogów w Trepang2 Co-op).
-- Trafienia strzał partnera we wrogów Trepang2 nie są jeszcze sprawdzone.
+- Sprawdzone z 4 graczami na jednym PC na mapach Hordy oraz w 2 graczy na poziomie kampanii (razem z restartem).
+  Długie sesje przez internet i reszta kampanii są na razie słabo przetestowane: zgłaszaj, proszę, co znajdziesz.
+- Pancerz partnera nie łagodzi ciosów mobów ani wybuchów (liczy się tylko zdrowie, tak jak przy pociskach wrogów w
+  Trepang2 Co-op).
+- Strzały partnera z Minecrafta trafiają wrogów Trepang2 (sprawdzone), ale zabójstwo zalicza się hostowi.
 
 ## Rozwiązywanie problemów
 - Nie widać Minecrafta w Trepang2: Minecraft musi być w swoim świecie, zanim zaczniesz poziom; F5 przełącza obraz.

@@ -121,13 +121,17 @@ interface, Ctrl+F10 writes a frame trace to the log (for bug reports). F4, F6 an
 0–200, default 100) scales mob damage to partners. The launcher writes that file again on SAVE and REPAIR, so set it
 again after those (or set `"partner_mob_damage"` in `%LOCALAPPDATA%\DeadPixel\state.json`).
 
+**Minecraft blasts and players (host or solo, optional):** `tnt_hurts_players=1` in the `[deadpixel]` section of the
+same config.ini (default `0` = off, as before) makes Minecraft's TNT and creeper blasts hurt you and the partners near
+the blast (about half of what an enemy takes; walls and blocks shield). The launcher keeps it in `state.json`
+(`"tnt_hurts_players": true`) and writes it into config.ini on SAVE and REPAIR, so set it there to keep it.
+
 **Known limits**
 - Steam-mode sessions: not yet (use IP mode or a VPN).
-- Tested with 4 players on one PC, on Horde maps. Long sessions over the internet and campaign levels have had little
-  testing so far: please report what you find.
-- Minecraft blasts don't hurt partners, and a partner's armour doesn't soften mob hits (health only, as with enemy
-  bullets in Trepang2 Co-op).
-- A partner's arrows hitting Trepang2's enemies are not checked yet.
+- Tested with 4 players on one PC on Horde maps, and with 2 players on a campaign level (a restart included). Long
+  sessions over the internet and the rest of the campaign have had little testing so far: please report what you find.
+- A partner's armour doesn't soften mob hits or blasts (health only, as with enemy bullets in Trepang2 Co-op).
+- A partner's Minecraft arrows hit Trepang2's enemies (checked), but the kill counts for the host.
 
 ## Troubleshooting
 - Nothing of Minecraft in Trepang2: Minecraft must be in its world before you start a level; F5 toggles the picture.

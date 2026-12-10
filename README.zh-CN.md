@@ -106,11 +106,13 @@ F4、F6 和 F7 归 Trepang2 Co-op 使用。
 调整生物对队友造成的伤害。启动器在 SAVE 和 REPAIR 时会重写该文件，所以之后要重新设置（或在 `%LOCALAPPDATA%\DeadPixel\state.json`
 中设置 `"partner_mob_damage"`）。
 
+**Minecraft 爆炸与玩家（主机或单人，可选）：** 在同一个 config.ini 的 `[deadpixel]` 部分写入 `tnt_hurts_players=1`（默认 `0` = 关闭，与以前相同），Minecraft 的 TNT 和苦力怕爆炸就会伤到你和爆炸附近的队友（约为敌人所受伤害的一半；墙壁和方块可以遮挡）。启动器把这个设置保存在 `state.json`（`"tnt_hurts_players": true`）中，并在 SAVE 和 REPAIR 时写入 config.ini，所以要在那里设置才能保留。
+
 **已知限制**
 - Steam 模式会话：暂不支持（请使用 IP 模式或 VPN）。
-- 已在一台 PC 上以 4 名玩家在 Horde 地图上测试。通过互联网的长时间会话和战役关卡目前测试较少：遇到问题请反馈。
-- Minecraft 的爆炸不会伤到队友，队友的护甲也不会减轻生物的攻击（只扣生命值，与 Trepang2 Co-op 中敌人的子弹一样）。
-- 队友的箭能否命中 Trepang2 的敌人尚未验证。
+- 已在一台 PC 上以 4 名玩家在 Horde 地图上测试，并以 2 名玩家测试了一个战役关卡（包括重新开始）。通过互联网的长时间会话和其余战役目前测试较少：遇到问题请反馈。
+- 队友的护甲不会减轻生物的攻击和爆炸（只扣生命值，与 Trepang2 Co-op 中敌人的子弹一样）。
+- 队友的 Minecraft 箭能命中 Trepang2 的敌人（已验证），但击杀算在主机名下。
 
 ## 疑难解答
 - Trepang2 里看不到 Minecraft：开始关卡前 Minecraft 必须已进入世界；F5 切换画面。Trepang2 必须使用 DirectX 11 运行（默认；DEPLOY 会传入 `-dx11`）。

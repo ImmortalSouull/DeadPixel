@@ -83,12 +83,14 @@ DeadPixel works in [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2
 
 [b]Damage to partners (host):[/b] [font=Courier New]partner_mob_damage[/font] in [font=Courier New]…\Win64\ue4ss\Mods\T2Passthrough\config.ini[/font] (percent, 0–200, default 100) scales mob damage to partners. The launcher writes that file again on SAVE and REPAIR, so set it again after those (or set [font=Courier New]"partner_mob_damage"[/font] in [font=Courier New]%LOCALAPPDATA%\DeadPixel\state.json[/font]).
 
+[b]Minecraft blasts and players (host or solo, optional):[/b] [font=Courier New]tnt_hurts_players=1[/font] in the [font=Courier New][deadpixel][/font] section of the same config.ini (default [font=Courier New]0[/font] = off, as before) makes Minecraft's TNT and creeper blasts hurt you and the partners near the blast (about half of what an enemy takes; walls and blocks shield). The launcher keeps it in [font=Courier New]state.json[/font] ([font=Courier New]"tnt_hurts_players": true[/font]) and writes it into config.ini on SAVE and REPAIR, so set it there to keep it.
+
 [b]Known limits[/b]
 [list]
 [*]Steam-mode sessions: not yet (use IP mode or a VPN).
-[*]Tested with 4 players on one PC, on Horde maps. Long sessions over the internet and campaign levels have had little testing so far: please report what you find.
-[*]Minecraft blasts don't hurt partners, and a partner's armour doesn't soften mob hits (health only, as with enemy bullets in Trepang2 Co-op).
-[*]A partner's arrows hitting Trepang2's enemies are not checked yet.
+[*]Tested with 4 players on one PC on Horde maps, and with 2 players on a campaign level (a restart included). Long sessions over the internet and the rest of the campaign have had little testing so far: please report what you find.
+[*]A partner's armour doesn't soften mob hits or blasts (health only, as with enemy bullets in Trepang2 Co-op).
+[*]A partner's Minecraft arrows hit Trepang2's enemies (checked), but the kill counts for the host.
 [/list]
 
 [size=4][b][color=#c0473a]Troubleshooting[/color][/b][/size]
@@ -199,12 +201,14 @@ DeadPixel работает в сессиях [url=https://github.com/ImmortalSou
 
 [b]Урон напарникам (хост):[/b] [font=Courier New]partner_mob_damage[/font] в [font=Courier New]…\Win64\ue4ss\Mods\T2Passthrough\config.ini[/font] (в процентах, 0–200, по умолчанию 100) задаёт силу урона мобов по напарникам. Лаунчер перезаписывает этот файл при «СОХРАНИТЬ» и «ПОЧИНИТЬ», так что после них задайте значение снова (или укажите [font=Courier New]"partner_mob_damage"[/font] в [font=Courier New]%LOCALAPPDATA%\DeadPixel\state.json[/font]).
 
+[b]Взрывы Minecraft и игроки (хост или одиночная игра, по желанию):[/b] [font=Courier New]tnt_hurts_players=1[/font] в разделе [font=Courier New][deadpixel][/font] того же config.ini (по умолчанию [font=Courier New]0[/font] — выключено, как раньше): взрывы TNT и криперов Minecraft ранят вас и напарников рядом со взрывом (примерно вдвое слабее, чем врагов; стены и блоки защищают). Лаунчер хранит эту настройку в [font=Courier New]state.json[/font] ([font=Courier New]"tnt_hurts_players": true[/font]) и записывает её в config.ini при «СОХРАНИТЬ» и «ПОЧИНИТЬ», так что задавайте её там, чтобы она сохранилась.
+
 [b]Известные ограничения[/b]
 [list]
 [*]Сессии в режиме Steam: пока нет (используйте режим IP или VPN).
-[*]Проверено вчетвером на одном ПК, на картах «Орды». Долгие сессии через интернет и уровни кампании пока почти не тестировались: пожалуйста, сообщайте обо всём, что найдёте.
-[*]Взрывы в Minecraft не ранят напарников, а броня напарника не смягчает удары мобов (отнимается только здоровье, как и от пуль врагов в Trepang2 Co-op).
-[*]Попадания стрел напарника по врагам Trepang2 пока не проверены.
+[*]Проверено вчетвером на одном ПК на картах «Орды» и вдвоём на уровне кампании (вместе с перезапуском). Долгие сессии через интернет и остальная кампания пока почти не тестировались: пожалуйста, сообщайте обо всём, что найдёте.
+[*]Броня напарника не смягчает удары мобов и взрывы (отнимается только здоровье, как и от пуль врагов в Trepang2 Co-op).
+[*]Стрелы Minecraft напарника попадают по врагам Trepang2 (проверено), но убийство засчитывается хосту.
 [/list]
 
 [size=4][b][color=#c0473a]Если не работает[/color][/b][/size]
@@ -316,12 +320,14 @@ DeadPixel działa w sesjach [url=https://github.com/ImmortalSouull/trepang2-coop
 
 [b]Obrażenia partnerów (host):[/b] [font=Courier New]partner_mob_damage[/font] w [font=Courier New]…\Win64\ue4ss\Mods\T2Passthrough\config.ini[/font] (w procentach, 0–200, domyślnie 100) skaluje obrażenia, jakie moby zadają partnerom. Launcher zapisuje ten plik od nowa przy SAVE i REPAIR, więc potem ustaw wartość ponownie (albo ustaw [font=Courier New]"partner_mob_damage"[/font] w [font=Courier New]%LOCALAPPDATA%\DeadPixel\state.json[/font]).
 
+[b]Wybuchy Minecrafta a gracze (host lub gra solo, opcjonalnie):[/b] [font=Courier New]tnt_hurts_players=1[/font] w sekcji [font=Courier New][deadpixel][/font] tego samego config.ini (domyślnie [font=Courier New]0[/font] = wyłączone, jak dotąd) sprawia, że wybuchy TNT i creeperów z Minecrafta ranią ciebie i partnerów w pobliżu wybuchu (mniej więcej o połowę słabiej niż wrogów; ściany i bloki osłaniają). Launcher trzyma to ustawienie w [font=Courier New]state.json[/font] ([font=Courier New]"tnt_hurts_players": true[/font]) i zapisuje je do config.ini przy SAVE i REPAIR, więc ustaw je tam, żeby zostało.
+
 [b]Znane ograniczenia[/b]
 [list]
 [*]Sesje w trybie Steam: jeszcze nie (użyj trybu IP albo VPN).
-[*]Sprawdzone z 4 graczami na jednym PC, na mapach Hordy. Długie sesje przez internet i poziomy kampanii są na razie słabo przetestowane: zgłaszaj, proszę, co znajdziesz.
-[*]Wybuchy w Minecrafcie nie ranią partnerów, a pancerz partnera nie łagodzi ciosów mobów (liczy się tylko zdrowie, tak jak przy pociskach wrogów w Trepang2 Co-op).
-[*]Trafienia strzał partnera we wrogów Trepang2 nie są jeszcze sprawdzone.
+[*]Sprawdzone z 4 graczami na jednym PC na mapach Hordy oraz w 2 graczy na poziomie kampanii (razem z restartem). Długie sesje przez internet i reszta kampanii są na razie słabo przetestowane: zgłaszaj, proszę, co znajdziesz.
+[*]Pancerz partnera nie łagodzi ciosów mobów ani wybuchów (liczy się tylko zdrowie, tak jak przy pociskach wrogów w Trepang2 Co-op).
+[*]Strzały partnera z Minecrafta trafiają wrogów Trepang2 (sprawdzone), ale zabójstwo zalicza się hostowi.
 [/list]
 
 [size=4][b][color=#c0473a]Rozwiązywanie problemów[/color][/b][/size]
@@ -433,12 +439,14 @@ DeadPixel funktioniert in Sitzungen von [url=https://github.com/ImmortalSouull/t
 
 [b]Schaden an Mitspielern (Host):[/b] [font=Courier New]partner_mob_damage[/font] in [font=Courier New]…\Win64\ue4ss\Mods\T2Passthrough\config.ini[/font] (Prozent, 0–200, Standard 100) skaliert den Mob-Schaden an Mitspielern. Der Launcher schreibt diese Datei bei SAVE und REPAIR neu, also stell den Wert danach erneut ein (oder setz [font=Courier New]"partner_mob_damage"[/font] in [font=Courier New]%LOCALAPPDATA%\DeadPixel\state.json[/font]).
 
+[b]Minecraft-Explosionen und Spieler (Host oder Solo, optional):[/b] [font=Courier New]tnt_hurts_players=1[/font] im Abschnitt [font=Courier New][deadpixel][/font] derselben config.ini (Standard [font=Courier New]0[/font] = aus, wie bisher) lässt TNT- und Creeper-Explosionen aus Minecraft dich und die Mitspieler in der Nähe verletzen (etwa halb so stark wie bei Gegnern; Wände und Blöcke schützen). Der Launcher behält die Einstellung in [font=Courier New]state.json[/font] ([font=Courier New]"tnt_hurts_players": true[/font]) und schreibt sie bei SAVE und REPAIR in die config.ini, also setz sie dort, damit sie bleibt.
+
 [b]Bekannte Einschränkungen[/b]
 [list]
 [*]Sitzungen im Steam-Modus: noch nicht (nutze den IP-Modus oder ein VPN).
-[*]Getestet mit 4 Spielern auf einem PC, auf Horde-Karten. Lange Sitzungen übers Internet und Kampagnenlevel sind bisher kaum getestet: Melde bitte, was dir auffällt.
-[*]Minecraft-Explosionen verletzen Mitspieler nicht, und die Rüstung eines Mitspielers dämpft Mob-Treffer nicht (nur Gesundheit, wie bei gegnerischen Kugeln in Trepang2 Co-op).
-[*]Ob die Pfeile eines Mitspielers die Gegner von Trepang2 treffen, ist noch nicht geprüft.
+[*]Getestet mit 4 Spielern auf einem PC auf Horde-Karten und zu zweit auf einem Kampagnenlevel (samt Neustart). Lange Sitzungen übers Internet und der Rest der Kampagne sind bisher kaum getestet: Melde bitte, was dir auffällt.
+[*]Die Rüstung eines Mitspielers dämpft Mob-Treffer und Explosionen nicht (nur Gesundheit, wie bei gegnerischen Kugeln in Trepang2 Co-op).
+[*]Die Minecraft-Pfeile eines Mitspielers treffen die Gegner von Trepang2 (geprüft), der Kill zählt aber für den Host.
 [/list]
 
 [size=4][b][color=#c0473a]Fehlerbehebung[/color][/b][/size]
@@ -544,12 +552,14 @@ DeadPixel funciona en partidas de [url=https://github.com/ImmortalSouull/trepang
 
 [b]Daño a los compañeros (anfitrión):[/b] [font=Courier New]partner_mob_damage[/font] en [font=Courier New]…\Win64\ue4ss\Mods\T2Passthrough\config.ini[/font] (porcentaje, 0–200, 100 por defecto) escala el daño de las criaturas a los compañeros. El launcher vuelve a escribir ese archivo con SAVE y REPAIR, así que ajústalo de nuevo después (o pon [font=Courier New]"partner_mob_damage"[/font] en [font=Courier New]%LOCALAPPDATA%\DeadPixel\state.json[/font]).
 
+[b]Explosiones de Minecraft y jugadores (anfitrión o en solitario, opcional):[/b] [font=Courier New]tnt_hurts_players=1[/font] en la sección [font=Courier New][deadpixel][/font] del mismo config.ini (por defecto [font=Courier New]0[/font] = desactivado, como antes) hace que las explosiones de TNT y de creepers de Minecraft te hieran a ti y a los compañeros cercanos (más o menos la mitad que a un enemigo; las paredes y los bloques protegen). El launcher guarda el ajuste en [font=Courier New]state.json[/font] ([font=Courier New]"tnt_hurts_players": true[/font]) y lo escribe en config.ini con SAVE y REPAIR, así que ponlo ahí para que se conserve.
+
 [b]Limitaciones conocidas[/b]
 [list]
 [*]Partidas en modo Steam: todavía no (usa el modo IP o una VPN).
-[*]Probado con 4 jugadores en un solo PC, en mapas de Horda. Las sesiones largas por internet y los niveles de campaña apenas se han probado: cuéntanos lo que encuentres.
-[*]Las explosiones de Minecraft no hieren a los compañeros, y la armadura de un compañero no amortigua los golpes de las criaturas (solo cuenta la vida, como con las balas enemigas en Trepang2 Co-op).
-[*]Aún no se ha comprobado si las flechas de un compañero alcanzan a los enemigos de Trepang2.
+[*]Probado con 4 jugadores en un solo PC en mapas de Horda y con 2 en un nivel de campaña (reinicio incluido). Las sesiones largas por internet y el resto de la campaña apenas se han probado: cuéntanos lo que encuentres.
+[*]La armadura de un compañero no amortigua los golpes de las criaturas ni las explosiones (solo cuenta la vida, como con las balas enemigas en Trepang2 Co-op).
+[*]Las flechas de Minecraft de un compañero alcanzan a los enemigos de Trepang2 (comprobado), pero la muerte se le atribuye al anfitrión.
 [/list]
 
 [size=4][b][color=#c0473a]Solución de problemas[/color][/b][/size]
@@ -655,12 +665,14 @@ O DeadPixel funciona em sessões do [url=https://github.com/ImmortalSouull/trepa
 
 [b]Dano aos parceiros (host):[/b] [font=Courier New]partner_mob_damage[/font] em [font=Courier New]…\Win64\ue4ss\Mods\T2Passthrough\config.ini[/font] (porcentagem, 0–200, padrão 100) ajusta o dano dos mobs aos parceiros. O launcher reescreve esse arquivo no SAVE e no REPAIR, então ajuste de novo depois deles (ou defina [font=Courier New]"partner_mob_damage"[/font] em [font=Courier New]%LOCALAPPDATA%\DeadPixel\state.json[/font]).
 
+[b]Explosões do Minecraft e jogadores (host ou solo, opcional):[/b] [font=Courier New]tnt_hurts_players=1[/font] na seção [font=Courier New][deadpixel][/font] do mesmo config.ini (padrão [font=Courier New]0[/font] = desligado, como antes) faz as explosões de TNT e de creepers do Minecraft ferirem você e os parceiros por perto (cerca de metade do que um inimigo leva; paredes e blocos protegem). O launcher guarda o ajuste no [font=Courier New]state.json[/font] ([font=Courier New]"tnt_hurts_players": true[/font]) e o grava no config.ini no SAVE e no REPAIR, então defina lá para ele ficar.
+
 [b]Limitações conhecidas[/b]
 [list]
 [*]Sessões no modo Steam: ainda não (use o modo IP ou uma VPN).
-[*]Testado com 4 jogadores num só PC, em mapas de Horda. Sessões longas pela internet e fases da campanha ainda foram pouco testadas: conte para a gente o que encontrar.
-[*]Explosões do Minecraft não ferem os parceiros, e a armadura de um parceiro não reduz os golpes dos mobs (só a vida conta, como com as balas inimigas no Trepang2 Co-op).
-[*]Ainda não foi verificado se as flechas de um parceiro acertam os inimigos do Trepang2.
+[*]Testado com 4 jogadores num só PC em mapas de Horda e com 2 numa fase da campanha (incluindo um reinício). Sessões longas pela internet e o resto da campanha ainda foram pouco testados: conte para a gente o que encontrar.
+[*]A armadura de um parceiro não reduz os golpes dos mobs nem as explosões (só a vida conta, como com as balas inimigas no Trepang2 Co-op).
+[*]As flechas do Minecraft de um parceiro acertam os inimigos do Trepang2 (verificado), mas a morte conta para o host.
 [/list]
 
 [size=4][b][color=#c0473a]Solução de problemas[/color][/b][/size]
@@ -766,12 +778,14 @@ DeadPixel 可以在 [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang
 
 [b]对队友的伤害（主机）：[/b] [font=Courier New]…\Win64\ue4ss\Mods\T2Passthrough\config.ini[/font] 中的 [font=Courier New]partner_mob_damage[/font]（百分比，0–200，默认 100） 调整生物对队友造成的伤害。启动器在 SAVE 和 REPAIR 时会重写该文件，所以之后要重新设置（或在 [font=Courier New]%LOCALAPPDATA%\DeadPixel\state.json[/font] 中设置 [font=Courier New]"partner_mob_damage"[/font]）。
 
+[b]Minecraft 爆炸与玩家（主机或单人，可选）：[/b] 在同一个 config.ini 的 [font=Courier New][deadpixel][/font] 部分写入 [font=Courier New]tnt_hurts_players=1[/font]（默认 [font=Courier New]0[/font] = 关闭，与以前相同），Minecraft 的 TNT 和苦力怕爆炸就会伤到你和爆炸附近的队友（约为敌人所受伤害的一半；墙壁和方块可以遮挡）。启动器把这个设置保存在 [font=Courier New]state.json[/font]（[font=Courier New]"tnt_hurts_players": true[/font]）中，并在 SAVE 和 REPAIR 时写入 config.ini，所以要在那里设置才能保留。
+
 [b]已知限制[/b]
 [list]
 [*]Steam 模式会话：暂不支持（请使用 IP 模式或 VPN）。
-[*]已在一台 PC 上以 4 名玩家在 Horde 地图上测试。通过互联网的长时间会话和战役关卡目前测试较少：遇到问题请反馈。
-[*]Minecraft 的爆炸不会伤到队友，队友的护甲也不会减轻生物的攻击（只扣生命值，与 Trepang2 Co-op 中敌人的子弹一样）。
-[*]队友的箭能否命中 Trepang2 的敌人尚未验证。
+[*]已在一台 PC 上以 4 名玩家在 Horde 地图上测试，并以 2 名玩家测试了一个战役关卡（包括重新开始）。通过互联网的长时间会话和其余战役目前测试较少：遇到问题请反馈。
+[*]队友的护甲不会减轻生物的攻击和爆炸（只扣生命值，与 Trepang2 Co-op 中敌人的子弹一样）。
+[*]队友的 Minecraft 箭能命中 Trepang2 的敌人（已验证），但击杀算在主机名下。
 [/list]
 
 [size=4][b][color=#c0473a]疑难解答[/color][/b][/size]

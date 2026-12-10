@@ -123,13 +123,19 @@ Spieloberfläche, Ctrl+F10 schreibt einen Frame-Trace ins Log (für Fehlerberich
 0–200, Standard 100) skaliert den Mob-Schaden an Mitspielern. Der Launcher schreibt diese Datei bei SAVE und REPAIR neu,
 also stell den Wert danach erneut ein (oder setz `"partner_mob_damage"` in `%LOCALAPPDATA%\DeadPixel\state.json`).
 
+**Minecraft-Explosionen und Spieler (Host oder Solo, optional):** `tnt_hurts_players=1` im Abschnitt `[deadpixel]`
+derselben config.ini (Standard `0` = aus, wie bisher) lässt TNT- und Creeper-Explosionen aus Minecraft dich und die
+Mitspieler in der Nähe verletzen (etwa halb so stark wie bei Gegnern; Wände und Blöcke schützen). Der Launcher behält
+die Einstellung in `state.json` (`"tnt_hurts_players": true`) und schreibt sie bei SAVE und REPAIR in die config.ini,
+also setz sie dort, damit sie bleibt.
+
 **Bekannte Einschränkungen**
 - Sitzungen im Steam-Modus: noch nicht (nutze den IP-Modus oder ein VPN).
-- Getestet mit 4 Spielern auf einem PC, auf Horde-Karten. Lange Sitzungen übers Internet und Kampagnenlevel sind bisher
-  kaum getestet: Melde bitte, was dir auffällt.
-- Minecraft-Explosionen verletzen Mitspieler nicht, und die Rüstung eines Mitspielers dämpft Mob-Treffer nicht (nur
-  Gesundheit, wie bei gegnerischen Kugeln in Trepang2 Co-op).
-- Ob die Pfeile eines Mitspielers die Gegner von Trepang2 treffen, ist noch nicht geprüft.
+- Getestet mit 4 Spielern auf einem PC auf Horde-Karten und zu zweit auf einem Kampagnenlevel (samt Neustart). Lange
+  Sitzungen übers Internet und der Rest der Kampagne sind bisher kaum getestet: Melde bitte, was dir auffällt.
+- Die Rüstung eines Mitspielers dämpft Mob-Treffer und Explosionen nicht (nur Gesundheit, wie bei gegnerischen Kugeln
+  in Trepang2 Co-op).
+- Die Minecraft-Pfeile eines Mitspielers treffen die Gegner von Trepang2 (geprüft), der Kill zählt aber für den Host.
 
 ## Fehlerbehebung
 - Kein Minecraft in Trepang2: Minecraft muss in seiner Welt sein, bevor du ein Level startest; F5 schaltet das Bild um.
