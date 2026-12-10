@@ -2,6 +2,29 @@
 
 **Русский** · [English](#english)
 
+## 1.2.0 — 2026-12-10
+**Новое: кооператив с Trepang2 Co-op, до 4 игроков.** Нужны DeadPixel 1.2.0+ и Trepang2 Co-op 1.0.31+ у каждого
+игрока, режим IP или VPN (Radmin VPN, ZeroTier); хост открывает TCP 25565 (вместе с UDP 7777 для Trepang2 Co-op).
+- Minecraft хоста Trepang2 держит общий мир, а Minecraft напарников сам подключается к нему, когда Trepang2 Co-op
+  подключается к хосту (и сам выходит, переходит на новый уровень, переподключается).
+- Один мир на всех: блоки, мобы, TNT, огонь и воронки одни и те же; у каждого своя камера и своя картинка. Полы у
+  всех совпадают: их выравнивает DeadPixel хоста (F8 у хоста — заново для всех).
+- Мобы охотятся на всех игроков с DeadPixel, удар моба отнимает у напарника столько же здоровья, сколько у хоста
+  (`partner_mob_damage` в config.ini хоста меняет это, 0–200 %). Камуфляж прячет только того, кто его включил.
+- Пули, пинки, гранаты (одна воронка на гранату) и режим стройки работают у каждого игрока; удар мечом напарника
+  задевает врагов Trepang2. Враги Trepang2 дерутся с мобами рядом с любым игроком. Фокус любого игрока замедляет
+  Minecraft для всех.
+- Напарника без DeadPixel мобы не трогают. Если у хоста нет DeadPixel, у напарников DeadPixel в этой сессии не
+  включается.
+- Лаунчер, НАСТРОЙКИ: «Кооп: порт Minecraft» (по умолчанию 25565) и «Кооп: адрес хоста для Minecraft» (пусто =
+  адрес из Trepang2 Co-op; нужно, если до хоста достучаться можно только по другому адресу).
+**Изменено:** тестовые блоки и выравнивание пола — **F8** (было F6), Minecraft под интерфейсом / поверх — **F10**
+(было F7), трассировка кадра — **Ctrl+F10**: F6 и F7 теперь только у Trepang2 Co-op.
+**Известные ограничения:** сессии в режиме Steam пока не поддерживаются (DeadPixel в них выключен). Проверено
+вчетвером на одном ПК на картах «Орды»; долгие сессии через интернет и кампания почти не тестировались. Взрывы
+Minecraft не ранят напарников, броня напарника не смягчает удары мобов. Попадания стрел напарника по врагам Trepang2
+пока не проверены.
+
 ## 1.1.3 — 2026-12-09
 **Новое:** DeadPixel и Trepang2 Co-op (1.0.29 или новее) ставятся в одну игру в любом порядке. Оба мода теперь
 используют одну и ту же сборку UE4SS (v3.0.1-1218-g560411f1, ту же, что в Trepang2 Co-op). Установщик никогда не
@@ -12,6 +35,28 @@
 **Известные проблемы:** в кооп-сессии Trepang2 Co-op DeadPixel пока выключается сам (поддержку кооператива ещё
 делаем, в одиночной игре всё работает). Клавиши F6 и F7 заняты в обоих модах, поэтому одно нажатие срабатывает
 в обоих.
+
+## 1.2.0 — 2026-12-10
+**New: co-op with Trepang2 Co-op, up to 4 players.** Every player needs DeadPixel 1.2.0+ and Trepang2 Co-op 1.0.31+,
+IP mode or a VPN (Radmin VPN, ZeroTier); the host opens TCP 25565 (next to Trepang2 Co-op's UDP 7777).
+- The Trepang2 host's Minecraft hosts one shared world, and the partners' Minecraft joins it by itself when Trepang2
+  Co-op joins the host (and leaves, follows level changes and reconnects by itself too).
+- One world for everyone: the same blocks, mobs, TNT, fire and craters; each player keeps their own camera and
+  picture. Everyone's floors line up: the host's DeadPixel levels them (F8 on the host re-levels for everyone).
+- Mobs hunt every player with DeadPixel, and a mob's hit costs a partner as much health as it costs the host
+  (`partner_mob_damage` in the host's config.ini scales it, 0–200 %). Cloak hides only the player who cloaks.
+- Bullets, kicks, grenades (one crater per grenade) and build mode work for every player; a partner's sword swing
+  hits Trepang2's enemies. Trepang2's enemies fight mobs near any player. Any player's Focus slows Minecraft for all.
+- Minecraft's mobs leave a partner without DeadPixel alone. If the host has no DeadPixel, the partners' DeadPixel
+  stays out of that session.
+- Launcher, SETTINGS: "Co-op: Minecraft port" (25565 by default) and "Co-op: host address for Minecraft" (empty =
+  the address Trepang2 Co-op joined; for when the host can only be reached at another address).
+**Changed:** test blocks and re-levelling are on **F8** (was F6), Minecraft before / over the interface on **F10**
+(was F7), frame trace on **Ctrl+F10**: F6 and F7 now belong to Trepang2 Co-op alone.
+**Known limits:** Steam-mode sessions are not supported yet (DeadPixel stays off in them). Tested with 4 players on
+one PC on Horde maps; long sessions over the internet and the campaign have had little testing. Minecraft blasts
+don't hurt partners, and a partner's armour doesn't soften mob hits. A partner's arrows hitting Trepang2's enemies
+are not checked yet.
 
 ## 1.1.3 — 2026-12-09
 **New:** DeadPixel and Trepang2 Co-op (1.0.29 or newer) can be installed into the same game in either order. Both

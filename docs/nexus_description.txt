@@ -16,7 +16,7 @@
 [size=4][b][color=#c0473a]Requirements[/color][/b][/size]
 [list]
 [*]Windows 10/11, a GPU that runs both games (tested: RTX 4050 laptop, 60 fps capped at 1920×1200).
-[*][b]Trepang2[/b] (Steam), tested on build 2484 (30 Jul 2024). Single-player.
+[*][b]Trepang2[/b] (Steam), tested on build 2484 (30 Jul 2024). Single player, or co-op with Trepang2 Co-op (see Co-op).
 [*][b]Minecraft: Java Edition[/b] with the official Minecraft Launcher. DeadPixel uses Minecraft 26.3 with Fabric Loader 0.19.5 in its own game folder; the launcher downloads the game itself on first start.
 [/list]
 
@@ -42,7 +42,8 @@ Windows SmartScreen may warn about an unknown publisher (the exe is not code-sig
 [*][b]1–9, wheel[/b] — Build mode: hotbar slot
 [*][b]E[/b] — Build mode: Minecraft's inventory (E or Esc closes it)
 [*][b]F5[/b] — Minecraft in the picture on/off
-[*][b]F6[/b] — Re-level the ground + test blocks in front of you
+[*][b]F8[/b] — Re-level the ground + test blocks in front of you
+[*][b]F10[/b] — Minecraft drawn before / over the game's interface
 [/list]
 
 Hotbar: zombie egg, diamond sword, crossbow (+ fireworks in the off hand), bow, TNT, flint and steel, creeper egg, grass block, fireworks.
@@ -55,11 +56,39 @@ DeadPixel → [b]SETTINGS[/b]: Minecraft's render resolution (75 % by default), 
 [size=4][b][color=#c0473a]Uninstall[/color][/b][/size]
 DeadPixel → [b]INSTALL → UNINSTALL[/b] (or Windows [i]Apps & features → DeadPixel[/i]). Everything goes, the backed-up files go back, the Minecraft profile is removed; your Minecraft world is kept if you ask it to.
 
-[size=4][b][color=#c0473a]With Trepang2 Co-op[/color][/b][/size]
-DeadPixel and [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url] (1.0.29 or newer) can be installed into the same game in either order. They share one UE4SS, each installer only adds its own settings, and uninstalling one keeps the other working. Installing DeadPixel 1.1.3 over 1.1.x also repairs a Trepang2 Co-op install that 1.1.2 switched off.
+[size=4][b][color=#c0473a]Co-op (with Trepang2 Co-op)[/color][/b][/size]
+DeadPixel works in [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url] sessions of up to 4 players. [b]Everyone needs Trepang2 Co-op 1.0.31 or newer and DeadPixel 1.2.0 or newer[/b], both installed into the same game (in either order: they share one UE4SS, and uninstalling one keeps the other working).
+
+[b]How it works.[/b] Every player starts DeadPixel as usual (DEPLOY: their own Minecraft opens its world, then Trepang2 starts), then hosts or joins in Trepang2 Co-op's F4 menu as always. The Trepang2 host's Minecraft opens its world to the others, and each partner's Minecraft leaves its own world and joins the host's by itself, at the address Trepang2 Co-op joined. Leaving, level changes and reconnects follow Trepang2 Co-op the same way.
+
+[b]Requirements[/b]
 [list]
-[*]Inside a co-op session DeadPixel switches itself off for now (co-op support is being built; single player works as usual).
-[*]F6 and F7 are bound by both mods, so one press triggers both.
+[*]IP mode in Trepang2 Co-op: a direct IP, or a VPN such as Radmin VPN or ZeroTier. Steam-mode sessions are not supported yet (DeadPixel stays off in them; single player is not affected).
+[*]The host opens [b]TCP 25565[/b] for Minecraft, next to Trepang2 Co-op's UDP 7777. With a VPN there is usually nothing to open.
+[*]Every player needs their own Minecraft: Java Edition account.
+[*]If the host's Minecraft has to be reached at another address than the one Trepang2 Co-op joined (another VPN, forwarding to a different port), each partner enters it in DeadPixel → SETTINGS → "Co-op: host address for Minecraft" (and the host changes "Co-op: Minecraft port" if 25565 is taken). Empty means automatic.
+[/list]
+
+[b]What is shared[/b]
+[list]
+[*]One Minecraft world: blocks, mobs, TNT, fire and craters are the same for everyone. Each player sees it through their own camera, composited into their own Trepang2 picture.
+[*]Everyone's floors line up: the host's DeadPixel levels the ground and sends it to the partners (F8 on the host re-levels it for everyone).
+[*]Mobs hunt every player who has DeadPixel. A mob's hit costs a partner as much health as it costs the host (Trepang2 Co-op's health and downed rules apply). Cloak (E) hides only the player who cloaks.
+[*]Everyone's bullets break blocks and hit mobs, everyone's kick throws mobs, each grenade leaves exactly one crater, and everyone has build mode with their own hotbar. A partner's sword swing hits Trepang2's enemies too.
+[*]Trepang2's enemies fight mobs near any player. Any player's Focus (Q) slows Minecraft for everyone (Trepang2 Co-op shares the slow motion).
+[*]A partner without DeadPixel can still play in the session: Minecraft's mobs leave them alone, and they don't see Minecraft. If the host has no DeadPixel, the partners' DeadPixel stays out of that session.
+[/list]
+
+[b]Keys:[/b] F8 re-levels the ground and puts test blocks in front of you, F10 draws Minecraft before or over the game's interface, Ctrl+F10 writes a frame trace to the log (for bug reports). F4, F6 and F7 belong to Trepang2 Co-op.
+
+[b]Damage to partners (host):[/b] [font=Courier New]partner_mob_damage[/font] in [font=Courier New]…\Win64\ue4ss\Mods\T2Passthrough\config.ini[/font] (percent, 0–200, default 100) scales mob damage to partners. The launcher writes that file again on SAVE and REPAIR, so set it again after those (or set [font=Courier New]"partner_mob_damage"[/font] in [font=Courier New]%LOCALAPPDATA%\DeadPixel\state.json[/font]).
+
+[b]Known limits[/b]
+[list]
+[*]Steam-mode sessions: not yet (use IP mode or a VPN).
+[*]Tested with 4 players on one PC, on Horde maps. Long sessions over the internet and campaign levels have had little testing so far: please report what you find.
+[*]Minecraft blasts don't hurt partners, and a partner's armour doesn't soften mob hits (health only, as with enemy bullets in Trepang2 Co-op).
+[*]A partner's arrows hitting Trepang2's enemies are not checked yet.
 [/list]
 
 [size=4][b][color=#c0473a]Troubleshooting[/color][/b][/size]
@@ -103,7 +132,7 @@ DeadPixel and [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-o
 [size=4][b][color=#c0473a]Требования[/color][/b][/size]
 [list]
 [*]Windows 10/11, видеокарта, которая тянет обе игры (проверено: RTX 4050 в ноутбуке, 60 fps с ограничением при 1920×1200).
-[*][b]Trepang2[/b] (Steam), проверено на сборке 2484 (30 июля 2024). Одиночная игра.
+[*][b]Trepang2[/b] (Steam), проверено на сборке 2484 (30 июля 2024). Одиночная игра или кооператив с Trepang2 Co-op (см. «Кооператив»).
 [*][b]Minecraft: Java Edition[/b] с официальным Minecraft Launcher. DeadPixel использует Minecraft 26.3 с Fabric Loader 0.19.5 в своей папке игры; лаунчер сам скачает игру при первом запуске.
 [/list]
 
@@ -129,7 +158,8 @@ Windows SmartScreen может предупредить о неизвестно�
 [*][b]1–9, колесо[/b] — Режим стройки: слот панели
 [*][b]E[/b] — Режим стройки: инвентарь Minecraft (E или Esc закрывает)
 [*][b]F5[/b] — Minecraft в кадре вкл/выкл
-[*][b]F6[/b] — Выровнять пол + тестовые блоки перед вами
+[*][b]F8[/b] — Выровнять пол + тестовые блоки перед вами
+[*][b]F10[/b] — Minecraft под интерфейсом игры / поверх него
 [/list]
 
 Панель предметов: яйцо зомби, алмазный меч, арбалет (+ фейерверки во второй руке), лук, TNT, огниво, яйцо крипера, блок травы, фейерверки.
@@ -142,11 +172,39 @@ DeadPixel → [b]НАСТРОЙКИ[/b]: разрешение отрисовки
 [size=4][b][color=#c0473a]Удаление[/color][/b][/size]
 DeadPixel → [b]УСТАНОВКА → УДАЛИТЬ[/b] (или Windows «Приложения и возможности → DeadPixel»). Всё убирается, сохранённые файлы возвращаются, профиль Minecraft удаляется; ваш мир Minecraft остаётся, если вы попросите.
 
-[size=4][b][color=#c0473a]Вместе с Trepang2 Co-op[/color][/b][/size]
-DeadPixel и [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url] (1.0.29 или новее) ставятся в одну игру в любом порядке. У них общий UE4SS, каждый установщик добавляет только свои настройки, а удаление одного мода не ломает другой. Установка DeadPixel 1.1.3 поверх 1.1.x заодно чинит Trepang2 Co-op, который выключила версия 1.1.2.
+[size=4][b][color=#c0473a]Кооператив (с Trepang2 Co-op)[/color][/b][/size]
+DeadPixel работает в сессиях [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url] до 4 игроков. [b]Всем нужны Trepang2 Co-op 1.0.31 или новее и DeadPixel 1.2.0 или новее[/b], оба установлены в одну и ту же игру (в любом порядке: у них общий UE4SS, и удаление одного мода не ломает другой).
+
+[b]Как это работает.[/b] Каждый игрок запускает DeadPixel как обычно («В БОЙ»: его Minecraft открывает свой мир, затем стартует Trepang2), а потом, как всегда, создаёт игру или подключается через меню F4 в Trepang2 Co-op. Minecraft хоста Trepang2 открывает свой мир для остальных, а Minecraft каждого напарника сам выходит из своего мира и подключается к миру хоста — по тому же адресу, к которому подключился Trepang2 Co-op. Выход, смена уровня и переподключения так же следуют за Trepang2 Co-op.
+
+[b]Что нужно[/b]
 [list]
-[*]В кооп-сессии DeadPixel пока выключается сам (поддержку кооператива ещё делаем; в одиночной игре всё как обычно).
-[*]F6 и F7 заняты в обоих модах, поэтому одно нажатие срабатывает в обоих.
+[*]Режим IP в Trepang2 Co-op: прямой IP или VPN вроде Radmin VPN или ZeroTier. Сессии в режиме Steam пока не поддерживаются (DeadPixel в них выключен; на одиночную игру это не влияет).
+[*]Хост открывает [b]TCP 25565[/b] для Minecraft — вдобавок к UDP 7777 для Trepang2 Co-op. С VPN обычно ничего открывать не нужно.
+[*]Каждому игроку нужен свой аккаунт Minecraft: Java Edition.
+[*]Если до Minecraft хоста нужно достучаться по другому адресу, а не по тому, к которому подключился Trepang2 Co-op (другой VPN, проброс на другой порт), каждый напарник вписывает его в DeadPixel → НАСТРОЙКИ → «Кооп: адрес хоста для Minecraft» (а хост меняет «Кооп: порт Minecraft», если 25565 занят). Пустое поле — автоматически.
+[/list]
+
+[b]Что общее[/b]
+[list]
+[*]Один мир Minecraft: блоки, мобы, TNT, огонь и воронки у всех одни и те же. Каждый видит его своей камерой, встроенным в свою картинку Trepang2.
+[*]Полы у всех совпадают: DeadPixel хоста выравнивает пол и отправляет его напарникам (F8 у хоста заново выравнивает его для всех).
+[*]Мобы охотятся на каждого игрока, у которого есть DeadPixel. Удар моба отнимает у напарника столько же здоровья, сколько у хоста (действуют правила Trepang2 Co-op о здоровье и «падении»). Камуфляж (E) прячет только того, кто его включил.
+[*]Пули каждого ломают блоки и попадают по мобам, пинок каждого отбрасывает мобов, каждая граната оставляет ровно одну воронку, и у каждого есть режим стройки со своей панелью предметов. Удар мечом напарника задевает и врагов Trepang2.
+[*]Враги Trepang2 сражаются с мобами рядом с любым игроком. Фокус (Q) любого игрока замедляет Minecraft для всех (Trepang2 Co-op делает замедление общим).
+[*]Напарник без DeadPixel тоже может играть в сессии: мобы Minecraft его не трогают, а сам Minecraft он не видит. Если у хоста нет DeadPixel, DeadPixel напарников в этой сессии не включается.
+[/list]
+
+[b]Клавиши:[/b] F8 заново выравнивает пол и ставит тестовые блоки перед вами, F10 рисует Minecraft под интерфейсом игры или поверх него, Ctrl+F10 пишет в журнал трассировку кадра (для отчётов об ошибках). F4, F6 и F7 — клавиши Trepang2 Co-op.
+
+[b]Урон напарникам (хост):[/b] [font=Courier New]partner_mob_damage[/font] в [font=Courier New]…\Win64\ue4ss\Mods\T2Passthrough\config.ini[/font] (в процентах, 0–200, по умолчанию 100) задаёт силу урона мобов по напарникам. Лаунчер перезаписывает этот файл при «СОХРАНИТЬ» и «ПОЧИНИТЬ», так что после них задайте значение снова (или укажите [font=Courier New]"partner_mob_damage"[/font] в [font=Courier New]%LOCALAPPDATA%\DeadPixel\state.json[/font]).
+
+[b]Известные ограничения[/b]
+[list]
+[*]Сессии в режиме Steam: пока нет (используйте режим IP или VPN).
+[*]Проверено вчетвером на одном ПК, на картах «Орды». Долгие сессии через интернет и уровни кампании пока почти не тестировались: пожалуйста, сообщайте обо всём, что найдёте.
+[*]Взрывы в Minecraft не ранят напарников, а броня напарника не смягчает удары мобов (отнимается только здоровье, как и от пуль врагов в Trepang2 Co-op).
+[*]Попадания стрел напарника по врагам Trepang2 пока не проверены.
 [/list]
 
 [size=4][b][color=#c0473a]Если не работает[/color][/b][/size]
@@ -191,7 +249,7 @@ DeadPixel и [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op
 [size=4][b][color=#c0473a]Wymagania[/color][/b][/size]
 [list]
 [*]Windows 10/11, karta graficzna, która uciągnie obie gry (sprawdzone: RTX 4050 w laptopie, 60 fps z limitem przy 1920×1200).
-[*][b]Trepang2[/b] (Steam), sprawdzone na buildzie 2484 (30 lipca 2024). Gra jednoosobowa.
+[*][b]Trepang2[/b] (Steam), sprawdzone na buildzie 2484 (30 lipca 2024). Gra jednoosobowa lub kooperacja z Trepang2 Co-op (zob. Kooperacja).
 [*][b]Minecraft: Java Edition[/b] z oficjalnym Minecraft Launcherem. DeadPixel używa Minecrafta 26.3 z Fabric Loader 0.19.5 we własnym folderze gry; launcher sam pobierze grę przy pierwszym uruchomieniu.
 [/list]
 
@@ -217,7 +275,8 @@ Windows SmartScreen może ostrzec o nieznanym wydawcy (exe nie jest podpisany): 
 [*][b]1–9, kółko[/b] — Tryb budowania: slot paska
 [*][b]E[/b] — Tryb budowania: ekwipunek Minecrafta (E lub Esc zamyka)
 [*][b]F5[/b] — Minecraft w obrazie wł./wył.
-[*][b]F6[/b] — Wyrównaj podłoże + bloki testowe przed Tobą
+[*][b]F8[/b] — Wyrównaj podłoże + bloki testowe przed Tobą
+[*][b]F10[/b] — Minecraft rysowany pod interfejsem gry / nad nim
 [/list]
 
 Pasek: jajo zombie, diamentowy miecz, kusza (+ fajerwerki w drugiej ręce), łuk, TNT, krzesiwo, jajo creepera, blok trawy, fajerwerki.
@@ -230,11 +289,39 @@ DeadPixel → [b]SETTINGS[/b]: rozdzielczość renderowania Minecrafta (domyśln
 [size=4][b][color=#c0473a]Odinstalowanie[/color][/b][/size]
 DeadPixel → [b]INSTALL → UNINSTALL[/b] (lub Windows [i]Aplikacje i funkcje → DeadPixel[/i]). Wszystko znika, pliki z kopii zapasowej wracają, profil Minecrafta jest usuwany; Twój świat Minecrafta zostaje, jeśli o to poprosisz.
 
-[size=4][b][color=#c0473a]Razem z Trepang2 Co-op[/color][/b][/size]
-DeadPixel i [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url] (1.0.29 lub nowszy) można zainstalować w tej samej grze w dowolnej kolejności. Korzystają z jednego UE4SS, każdy instalator dodaje tylko własne ustawienia, a odinstalowanie jednego moda nie psuje drugiego. Instalacja DeadPixel 1.1.3 na wersję 1.1.x naprawia też Trepang2 Co-op, który wyłączyła wersja 1.1.2.
+[size=4][b][color=#c0473a]Kooperacja (z Trepang2 Co-op)[/color][/b][/size]
+DeadPixel działa w sesjach [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url] do 4 graczy. [b]Każdy potrzebuje Trepang2 Co-op 1.0.31 lub nowszego i DeadPixel 1.2.0 lub nowszego[/b], obu zainstalowanych w tej samej grze (w dowolnej kolejności: korzystają z jednego UE4SS, a odinstalowanie jednego nie psuje drugiego).
+
+[b]Jak to działa.[/b] Każdy gracz uruchamia DeadPixel jak zwykle (DEPLOY: jego Minecraft otwiera swój świat, potem startuje Trepang2), a następnie jak zawsze hostuje albo dołącza w menu F4 Trepang2 Co-op. Minecraft hosta Trepang2 otwiera swój świat dla pozostałych, a Minecraft każdego partnera sam opuszcza własny świat i dołącza do świata hosta — pod tym samym adresem, do którego dołączył Trepang2 Co-op. Wyjście, zmiana poziomu i ponowne połączenia też podążają za Trepang2 Co-op.
+
+[b]Wymagania[/b]
 [list]
-[*]W sesji kooperacji DeadPixel na razie sam się wyłącza (obsługa kooperacji jest w przygotowaniu; w grze jednoosobowej wszystko działa jak zwykle).
-[*]F6 i F7 są zajęte w obu modach, więc jedno naciśnięcie działa w obu.
+[*]Tryb IP w Trepang2 Co-op: bezpośredni IP albo VPN, np. Radmin VPN lub ZeroTier. Sesje w trybie Steam nie są jeszcze obsługiwane (DeadPixel jest w nich wyłączony; gra jednoosobowa działa bez zmian).
+[*]Host otwiera [b]TCP 25565[/b] dla Minecrafta, obok UDP 7777 dla Trepang2 Co-op. Z VPN zwykle nie trzeba niczego otwierać.
+[*]Każdy gracz potrzebuje własnego konta Minecraft: Java Edition.
+[*]Jeśli do Minecrafta hosta trzeba się łączyć pod innym adresem niż ten, do którego dołączył Trepang2 Co-op (inny VPN, przekierowanie na inny port), każdy partner wpisuje go w DeadPixel → SETTINGS → „Co-op: host address for Minecraft” (a host zmienia „Co-op: Minecraft port”, jeśli 25565 jest zajęty). Puste pole oznacza tryb automatyczny.
+[/list]
+
+[b]Co jest wspólne[/b]
+[list]
+[*]Jeden świat Minecrafta: bloki, moby, TNT, ogień i kratery są takie same dla wszystkich. Każdy gracz widzi go przez własną kamerę, wkomponowany we własny obraz Trepang2.
+[*]Podłogi wszystkich się pokrywają: DeadPixel hosta wyrównuje podłoże i wysyła je partnerom (F8 u hosta wyrównuje je od nowa dla wszystkich).
+[*]Moby polują na każdego gracza, który ma DeadPixel. Cios moba zabiera partnerowi tyle samo zdrowia co hostowi (obowiązują zasady zdrowia i powalenia z Trepang2 Co-op). Kamuflaż (E) ukrywa tylko gracza, który go włączył.
+[*]Pociski każdego niszczą bloki i trafiają moby, kopnięcie każdego odrzuca moby, każdy granat zostawia dokładnie jeden krater, a każdy ma tryb budowania z własnym paskiem. Cios mieczem partnera trafia też wrogów Trepang2.
+[*]Wrogowie Trepang2 walczą z mobami w pobliżu każdego gracza. Skupienie (Q) dowolnego gracza spowalnia Minecrafta dla wszystkich (Trepang2 Co-op dzieli spowolnienie między graczy).
+[*]Partner bez DeadPixel też może grać w sesji: moby Minecrafta zostawiają go w spokoju, a on sam nie widzi Minecrafta. Jeśli host nie ma DeadPixel, DeadPixel partnerów nie włącza się w tej sesji.
+[/list]
+
+[b]Klawisze:[/b] F8 wyrównuje podłoże od nowa i stawia bloki testowe przed Tobą, F10 rysuje Minecrafta pod interfejsem gry albo nad nim, Ctrl+F10 zapisuje w logu śledzenie klatki (do zgłoszeń błędów). F4, F6 i F7 należą do Trepang2 Co-op.
+
+[b]Obrażenia partnerów (host):[/b] [font=Courier New]partner_mob_damage[/font] w [font=Courier New]…\Win64\ue4ss\Mods\T2Passthrough\config.ini[/font] (w procentach, 0–200, domyślnie 100) skaluje obrażenia, jakie moby zadają partnerom. Launcher zapisuje ten plik od nowa przy SAVE i REPAIR, więc potem ustaw wartość ponownie (albo ustaw [font=Courier New]"partner_mob_damage"[/font] w [font=Courier New]%LOCALAPPDATA%\DeadPixel\state.json[/font]).
+
+[b]Znane ograniczenia[/b]
+[list]
+[*]Sesje w trybie Steam: jeszcze nie (użyj trybu IP albo VPN).
+[*]Sprawdzone z 4 graczami na jednym PC, na mapach Hordy. Długie sesje przez internet i poziomy kampanii są na razie słabo przetestowane: zgłaszaj, proszę, co znajdziesz.
+[*]Wybuchy w Minecrafcie nie ranią partnerów, a pancerz partnera nie łagodzi ciosów mobów (liczy się tylko zdrowie, tak jak przy pociskach wrogów w Trepang2 Co-op).
+[*]Trafienia strzał partnera we wrogów Trepang2 nie są jeszcze sprawdzone.
 [/list]
 
 [size=4][b][color=#c0473a]Rozwiązywanie problemów[/color][/b][/size]
@@ -281,7 +368,7 @@ Tłumaczenie przygotowane przy pomocy AI.
 [size=4][b][color=#c0473a]Voraussetzungen[/color][/b][/size]
 [list]
 [*]Windows 10/11, eine Grafikkarte, die beide Spiele schafft (getestet: RTX 4050 Laptop, 60 fps bei 1920×1200).
-[*][b]Trepang2[/b] (Steam), getestet mit Build 2484 (30.07.2024). Einzelspieler.
+[*][b]Trepang2[/b] (Steam), getestet mit Build 2484 (30.07.2024). Einzelspieler oder Koop mit Trepang2 Co-op (siehe Koop).
 [*][b]Minecraft: Java Edition[/b] mit dem offiziellen Minecraft Launcher. DeadPixel nutzt Minecraft 26.3 mit Fabric Loader 0.19.5 in einem eigenen Spielordner; der Launcher lädt das Spiel beim ersten Start selbst herunter.
 [/list]
 
@@ -307,7 +394,8 @@ Windows SmartScreen kann vor einem unbekannten Herausgeber warnen (die exe ist n
 [*][b]1–9, Mausrad[/b] — Baumodus: Hotbar-Platz
 [*][b]E[/b] — Baumodus: Minecrafts Inventar (E oder Esc schließt es)
 [*][b]F5[/b] — Minecraft im Bild an/aus
-[*][b]F6[/b] — Boden neu ausrichten + Testblöcke vor dir
+[*][b]F8[/b] — Boden neu ausrichten + Testblöcke vor dir
+[*][b]F10[/b] — Minecraft unter / über der Spieloberfläche
 [/list]
 
 [size=4][b][color=#c0473a]Einstellungen[/color][/b][/size]
@@ -318,11 +406,39 @@ DeadPixel → [b]SETTINGS[/b]: Renderauflösung von Minecraft (Standard 75 %), o
 [size=4][b][color=#c0473a]Deinstallieren[/color][/b][/size]
 DeadPixel → [b]INSTALL → UNINSTALL[/b] (oder Windows [i]Apps & Features → DeadPixel[/i]). Alles wird entfernt, gesicherte Dateien kommen zurück, das Minecraft-Profil wird gelöscht; deine Minecraft-Welt bleibt, wenn du das willst.
 
-[size=4][b][color=#c0473a]Zusammen mit Trepang2 Co-op[/color][/b][/size]
-DeadPixel und [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url] (1.0.29 oder neuer) lassen sich in beliebiger Reihenfolge ins selbe Spiel installieren. Sie teilen sich ein UE4SS, jeder Installer fügt nur seine eigenen Einstellungen hinzu, und wenn du eine der beiden Mods deinstallierst, läuft die andere weiter. Die Installation von DeadPixel 1.1.3 über 1.1.x repariert außerdem eine Trepang2-Co-op-Installation, die 1.1.2 abgeschaltet hatte.
+[size=4][b][color=#c0473a]Koop (mit Trepang2 Co-op)[/color][/b][/size]
+DeadPixel funktioniert in Sitzungen von [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url] mit bis zu 4 Spielern. [b]Alle brauchen Trepang2 Co-op 1.0.31 oder neuer und DeadPixel 1.2.0 oder neuer[/b], beide im selben Spiel installiert (in beliebiger Reihenfolge: Sie teilen sich ein UE4SS, und wenn du eine der beiden Mods deinstallierst, läuft die andere weiter).
+
+[b]So funktioniert's.[/b] Jeder startet DeadPixel wie gewohnt (DEPLOY: das eigene Minecraft öffnet seine Welt, dann startet Trepang2) und hostet oder tritt dann wie immer über das F4-Menü von Trepang2 Co-op bei. Das Minecraft des Trepang2-Hosts öffnet seine Welt für die anderen, und das Minecraft jedes Mitspielers verlässt von selbst die eigene Welt und verbindet sich mit der des Hosts — unter der Adresse, mit der sich Trepang2 Co-op verbunden hat. Verlassen, Levelwechsel und Wiederverbinden folgen Trepang2 Co-op genauso.
+
+[b]Voraussetzungen[/b]
 [list]
-[*]In einer Koop-Sitzung schaltet sich DeadPixel vorerst selbst ab (Koop-Unterstützung ist in Arbeit; im Einzelspieler läuft alles wie gewohnt).
-[*]F6 und F7 sind in beiden Mods belegt, ein Tastendruck löst also beide aus.
+[*]IP-Modus in Trepang2 Co-op: direkte IP oder ein VPN wie Radmin VPN oder ZeroTier. Sitzungen im Steam-Modus werden noch nicht unterstützt (DeadPixel bleibt dort aus; der Einzelspieler ist nicht betroffen).
+[*]Der Host öffnet [b]TCP 25565[/b] für Minecraft, zusätzlich zu UDP 7777 von Trepang2 Co-op. Mit einem VPN muss meist nichts geöffnet werden.
+[*]Jeder Spieler braucht ein eigenes Konto für Minecraft: Java Edition.
+[*]Ist das Minecraft des Hosts unter einer anderen Adresse zu erreichen als der, mit der sich Trepang2 Co-op verbunden hat (anderes VPN, Weiterleitung auf einen anderen Port), trägt jeder Mitspieler sie in DeadPixel → SETTINGS → „Co-op: host address for Minecraft“ ein (und der Host ändert „Co-op: Minecraft port“, falls 25565 belegt ist). Leer heißt automatisch.
+[/list]
+
+[b]Was geteilt wird[/b]
+[list]
+[*]Eine Minecraft-Welt: Blöcke, Mobs, TNT, Feuer und Krater sind für alle gleich. Jeder sieht sie durch seine eigene Kamera, eingesetzt in sein eigenes Bild von Trepang2.
+[*]Die Böden aller passen zusammen: Das DeadPixel des Hosts richtet den Boden aus und schickt ihn an die Mitspieler (F8 beim Host richtet ihn für alle neu aus).
+[*]Mobs jagen jeden Spieler, der DeadPixel hat. Ein Mob-Treffer kostet einen Mitspieler genauso viel Gesundheit wie den Host (es gelten die Regeln von Trepang2 Co-op für Gesundheit und den Downed-Zustand). Tarnung (E) versteckt nur den, der sich tarnt.
+[*]Die Kugeln aller brechen Blöcke und treffen Mobs, jeder Tritt schleudert Mobs weg, jede Granate hinterlässt genau einen Krater, und alle haben den Baumodus mit eigener Hotbar. Der Schwerthieb eines Mitspielers trifft auch die Gegner von Trepang2.
+[*]Die Gegner von Trepang2 kämpfen in der Nähe jedes Spielers gegen Mobs. Fokus (Q) von egal welchem Spieler verlangsamt Minecraft für alle (Trepang2 Co-op teilt die Zeitlupe).
+[*]Ein Mitspieler ohne DeadPixel kann trotzdem mitspielen: Minecrafts Mobs lassen ihn in Ruhe, und er sieht Minecraft nicht. Hat der Host kein DeadPixel, hält sich das DeadPixel der Mitspieler aus dieser Sitzung heraus.
+[/list]
+
+[b]Tasten:[/b] F8 richtet den Boden neu aus und setzt Testblöcke vor dich, F10 zeichnet Minecraft unter oder über der Spieloberfläche, Ctrl+F10 schreibt einen Frame-Trace ins Log (für Fehlerberichte). F4, F6 und F7 gehören Trepang2 Co-op.
+
+[b]Schaden an Mitspielern (Host):[/b] [font=Courier New]partner_mob_damage[/font] in [font=Courier New]…\Win64\ue4ss\Mods\T2Passthrough\config.ini[/font] (Prozent, 0–200, Standard 100) skaliert den Mob-Schaden an Mitspielern. Der Launcher schreibt diese Datei bei SAVE und REPAIR neu, also stell den Wert danach erneut ein (oder setz [font=Courier New]"partner_mob_damage"[/font] in [font=Courier New]%LOCALAPPDATA%\DeadPixel\state.json[/font]).
+
+[b]Bekannte Einschränkungen[/b]
+[list]
+[*]Sitzungen im Steam-Modus: noch nicht (nutze den IP-Modus oder ein VPN).
+[*]Getestet mit 4 Spielern auf einem PC, auf Horde-Karten. Lange Sitzungen übers Internet und Kampagnenlevel sind bisher kaum getestet: Melde bitte, was dir auffällt.
+[*]Minecraft-Explosionen verletzen Mitspieler nicht, und die Rüstung eines Mitspielers dämpft Mob-Treffer nicht (nur Gesundheit, wie bei gegnerischen Kugeln in Trepang2 Co-op).
+[*]Ob die Pfeile eines Mitspielers die Gegner von Trepang2 treffen, ist noch nicht geprüft.
 [/list]
 
 [size=4][b][color=#c0473a]Fehlerbehebung[/color][/b][/size]
@@ -363,7 +479,7 @@ DeadPixel und [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-o
 [size=4][b][color=#c0473a]Requisitos[/color][/b][/size]
 [list]
 [*]Windows 10/11 y una GPU capaz de mover ambos juegos (probado: RTX 4050 portátil, 60 fps a 1920×1200).
-[*][b]Trepang2[/b] (Steam), probado con la build 2484 (30/07/2024). Un jugador.
+[*][b]Trepang2[/b] (Steam), probado con la build 2484 (30/07/2024). Un jugador o cooperativo con Trepang2 Co-op (ver Cooperativo).
 [*][b]Minecraft: Java Edition[/b] con el Minecraft Launcher oficial. DeadPixel usa Minecraft 26.3 con Fabric Loader 0.19.5 en su propia carpeta; el launcher descarga el juego en el primer inicio.
 [/list]
 
@@ -389,7 +505,8 @@ Windows SmartScreen puede avisar de un editor desconocido (el exe no está firma
 [*][b]1–9, rueda[/b] — Construcción: casilla de la barra
 [*][b]E[/b] — Construcción: inventario de Minecraft (E o Esc lo cierra)
 [*][b]F5[/b] — Minecraft en la imagen sí/no
-[*][b]F6[/b] — Renivelar el suelo + bloques de prueba delante
+[*][b]F8[/b] — Renivelar el suelo + bloques de prueba delante
+[*][b]F10[/b] — Minecraft por debajo / por encima de la interfaz del juego
 [/list]
 
 [size=4][b][color=#c0473a]Ajustes[/color][/b][/size]
@@ -400,11 +517,39 @@ DeadPixel → [b]SETTINGS[/b]: resolución de render de Minecraft (75 % por defe
 [size=4][b][color=#c0473a]Desinstalar[/color][/b][/size]
 DeadPixel → [b]INSTALL → UNINSTALL[/b] (o Windows [i]Aplicaciones → DeadPixel[/i]). Se quita todo, los archivos respaldados vuelven y se borra el perfil de Minecraft; tu mundo de Minecraft se conserva si lo pides.
 
-[size=4][b][color=#c0473a]Con Trepang2 Co-op[/color][/b][/size]
-DeadPixel y [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url] (1.0.29 o posterior) se pueden instalar en el mismo juego en cualquier orden. Comparten un mismo UE4SS, cada instalador solo añade sus propios ajustes y desinstalar uno no estropea el otro. Instalar DeadPixel 1.1.3 sobre la 1.1.x también repara una instalación de Trepang2 Co-op que la 1.1.2 había desactivado.
+[size=4][b][color=#c0473a]Cooperativo (con Trepang2 Co-op)[/color][/b][/size]
+DeadPixel funciona en partidas de [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url] de hasta 4 jugadores. [b]Todos necesitan Trepang2 Co-op 1.0.31 o posterior y DeadPixel 1.2.0 o posterior[/b], ambos instalados en el mismo juego (en cualquier orden: comparten un mismo UE4SS, y desinstalar uno no estropea el otro).
+
+[b]Cómo funciona.[/b] Cada jugador inicia DeadPixel como siempre (DEPLOY: su propio Minecraft abre su mundo y luego arranca Trepang2) y después crea la partida o se une desde el menú F4 de Trepang2 Co-op, como de costumbre. El Minecraft del anfitrión de Trepang2 abre su mundo a los demás, y el Minecraft de cada compañero sale de su propio mundo y entra en el del anfitrión por sí solo, en la dirección a la que se conectó Trepang2 Co-op. Salir, cambiar de nivel y reconectar siguen a Trepang2 Co-op de la misma forma.
+
+[b]Requisitos[/b]
 [list]
-[*]En una partida cooperativa, DeadPixel por ahora se desactiva solo (el soporte cooperativo está en desarrollo; en solitario todo funciona como siempre).
-[*]F6 y F7 están asignadas en los dos mods, así que una pulsación activa ambos.
+[*]Modo IP en Trepang2 Co-op: IP directa o una VPN como Radmin VPN o ZeroTier. Las partidas en modo Steam aún no son compatibles (DeadPixel se queda desactivado en ellas; el modo un jugador no se ve afectado).
+[*]El anfitrión abre el [b]TCP 25565[/b] para Minecraft, además del UDP 7777 de Trepang2 Co-op. Con una VPN normalmente no hay que abrir nada.
+[*]Cada jugador necesita su propia cuenta de Minecraft: Java Edition.
+[*]Si al Minecraft del anfitrión hay que llegar por una dirección distinta de la que usó Trepang2 Co-op (otra VPN, redirección a otro puerto), cada compañero la escribe en DeadPixel → SETTINGS → «Co-op: host address for Minecraft» (y el anfitrión cambia «Co-op: Minecraft port» si el 25565 está ocupado). Vacío significa automático.
+[/list]
+
+[b]Qué se comparte[/b]
+[list]
+[*]Un solo mundo de Minecraft: bloques, criaturas, TNT, fuego y cráteres son los mismos para todos. Cada jugador lo ve con su propia cámara, compuesto en su propia imagen de Trepang2.
+[*]Los suelos de todos coinciden: el DeadPixel del anfitrión nivela el suelo y lo envía a los compañeros (F8 en el anfitrión lo renivela para todos).
+[*]Las criaturas cazan a todos los jugadores que tienen DeadPixel. Un golpe de criatura le quita a un compañero tanta vida como al anfitrión (se aplican las reglas de vida y derribo de Trepang2 Co-op). El Camuflaje (E) solo oculta a quien lo activa.
+[*]Las balas de todos rompen bloques y alcanzan a las criaturas, la patada de cualquiera las manda volando, cada granada deja exactamente un cráter y todos tienen el modo construcción con su propia barra. El espadazo de un compañero también golpea a los enemigos de Trepang2.
+[*]Los enemigos de Trepang2 luchan contra las criaturas cerca de cualquier jugador. La Concentración (Q) de cualquier jugador ralentiza Minecraft para todos (Trepang2 Co-op comparte la cámara lenta).
+[*]Un compañero sin DeadPixel puede jugar igualmente en la partida: las criaturas de Minecraft lo dejan en paz y él no ve Minecraft. Si el anfitrión no tiene DeadPixel, el DeadPixel de los compañeros se queda fuera de esa partida.
+[/list]
+
+[b]Teclas:[/b] F8 renivela el suelo y pone bloques de prueba delante, F10 dibuja Minecraft por debajo o por encima de la interfaz del juego, Ctrl+F10 escribe una traza de fotogramas en el registro (para informar de errores). F4, F6 y F7 son de Trepang2 Co-op.
+
+[b]Daño a los compañeros (anfitrión):[/b] [font=Courier New]partner_mob_damage[/font] en [font=Courier New]…\Win64\ue4ss\Mods\T2Passthrough\config.ini[/font] (porcentaje, 0–200, 100 por defecto) escala el daño de las criaturas a los compañeros. El launcher vuelve a escribir ese archivo con SAVE y REPAIR, así que ajústalo de nuevo después (o pon [font=Courier New]"partner_mob_damage"[/font] en [font=Courier New]%LOCALAPPDATA%\DeadPixel\state.json[/font]).
+
+[b]Limitaciones conocidas[/b]
+[list]
+[*]Partidas en modo Steam: todavía no (usa el modo IP o una VPN).
+[*]Probado con 4 jugadores en un solo PC, en mapas de Horda. Las sesiones largas por internet y los niveles de campaña apenas se han probado: cuéntanos lo que encuentres.
+[*]Las explosiones de Minecraft no hieren a los compañeros, y la armadura de un compañero no amortigua los golpes de las criaturas (solo cuenta la vida, como con las balas enemigas en Trepang2 Co-op).
+[*]Aún no se ha comprobado si las flechas de un compañero alcanzan a los enemigos de Trepang2.
 [/list]
 
 [size=4][b][color=#c0473a]Solución de problemas[/color][/b][/size]
@@ -445,7 +590,7 @@ DeadPixel y [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[
 [size=4][b][color=#c0473a]Requisitos[/color][/b][/size]
 [list]
 [*]Windows 10/11 e uma GPU que rode os dois jogos (testado: RTX 4050 notebook, 60 fps em 1920×1200).
-[*][b]Trepang2[/b] (Steam), testado na build 2484 (30/07/2024). Um jogador.
+[*][b]Trepang2[/b] (Steam), testado na build 2484 (30/07/2024). Um jogador, ou co-op com o Trepang2 Co-op (veja Co-op).
 [*][b]Minecraft: Java Edition[/b] com o Minecraft Launcher oficial. O DeadPixel usa Minecraft 26.3 com Fabric Loader 0.19.5 numa pasta própria; o launcher baixa o jogo no primeiro início.
 [/list]
 
@@ -471,7 +616,8 @@ O Windows SmartScreen pode avisar sobre editor desconhecido (o exe não é assin
 [*][b]1–9, roda[/b] — Construção: espaço da barra
 [*][b]E[/b] — Construção: inventário do Minecraft (E ou Esc fecha)
 [*][b]F5[/b] — Minecraft na imagem liga/desliga
-[*][b]F6[/b] — Renivelar o chão + blocos de teste à frente
+[*][b]F8[/b] — Renivelar o chão + blocos de teste à frente
+[*][b]F10[/b] — Minecraft por baixo / por cima da interface do jogo
 [/list]
 
 [size=4][b][color=#c0473a]Configurações[/color][/b][/size]
@@ -482,11 +628,39 @@ DeadPixel → [b]SETTINGS[/b]: resolução de renderização do Minecraft (75% p
 [size=4][b][color=#c0473a]Desinstalar[/color][/b][/size]
 DeadPixel → [b]INSTALL → UNINSTALL[/b] (ou Windows [i]Aplicativos → DeadPixel[/i]). Tudo sai, os arquivos com backup voltam e o perfil do Minecraft é removido; seu mundo do Minecraft fica, se você pedir.
 
-[size=4][b][color=#c0473a]Com o Trepang2 Co-op[/color][/b][/size]
-O DeadPixel e o [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url] (1.0.29 ou mais novo) podem ser instalados no mesmo jogo em qualquer ordem. Eles compartilham um único UE4SS, cada instalador só adiciona as próprias configurações e desinstalar um não quebra o outro. Instalar o DeadPixel 1.1.3 por cima da 1.1.x também conserta uma instalação do Trepang2 Co-op que a 1.1.2 tinha desativado.
+[size=4][b][color=#c0473a]Co-op (com o Trepang2 Co-op)[/color][/b][/size]
+O DeadPixel funciona em sessões do [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url] de até 4 jogadores. [b]Todos precisam do Trepang2 Co-op 1.0.31 ou mais novo e do DeadPixel 1.2.0 ou mais novo[/b], os dois instalados no mesmo jogo (em qualquer ordem: eles compartilham um único UE4SS, e desinstalar um não quebra o outro).
+
+[b]Como funciona.[/b] Cada jogador inicia o DeadPixel como sempre (DEPLOY: o próprio Minecraft abre o mundo e depois o Trepang2 inicia) e então hospeda ou entra pelo menu F4 do Trepang2 Co-op, como de costume. O Minecraft do host do Trepang2 abre o mundo para os outros, e o Minecraft de cada parceiro sai do próprio mundo e entra no do host sozinho, no mesmo endereço em que o Trepang2 Co-op se conectou. Sair, trocar de fase e reconectar acompanham o Trepang2 Co-op do mesmo jeito.
+
+[b]Requisitos[/b]
 [list]
-[*]Numa sessão co-op, o DeadPixel por enquanto se desliga sozinho (o suporte a co-op está em desenvolvimento; no modo solo tudo funciona como sempre).
-[*]F6 e F7 são usadas pelos dois mods, então um só toque aciona os dois.
+[*]Modo IP no Trepang2 Co-op: IP direto ou uma VPN como Radmin VPN ou ZeroTier. Sessões no modo Steam ainda não são suportadas (o DeadPixel fica desligado nelas; o modo um jogador não é afetado).
+[*]O host abre a [b]TCP 25565[/b] para o Minecraft, além da UDP 7777 do Trepang2 Co-op. Com VPN normalmente não é preciso abrir nada.
+[*]Cada jogador precisa da própria conta do Minecraft: Java Edition.
+[*]Se o Minecraft do host tiver que ser acessado por um endereço diferente do usado pelo Trepang2 Co-op (outra VPN, redirecionamento para outra porta), cada parceiro o informa em DeadPixel → SETTINGS → "Co-op: host address for Minecraft" (e o host muda "Co-op: Minecraft port" se a 25565 estiver ocupada). Vazio significa automático.
+[/list]
+
+[b]O que é compartilhado[/b]
+[list]
+[*]Um único mundo do Minecraft: blocos, mobs, TNT, fogo e crateras são os mesmos para todos. Cada jogador o vê pela própria câmera, composto na própria imagem do Trepang2.
+[*]O chão de todos se alinha: o DeadPixel do host nivela o chão e o envia aos parceiros (F8 no host renivela para todos).
+[*]Os mobs caçam todo jogador que tem o DeadPixel. Um golpe de mob tira de um parceiro tanta vida quanto do host (valem as regras de vida e de jogador derrubado do Trepang2 Co-op). A Camuflagem (E) esconde só quem a ativa.
+[*]As balas de todos quebram blocos e acertam mobs, o chute de qualquer um arremessa mobs, cada granada deixa exatamente uma cratera e todos têm o modo construção com a própria barra. O golpe de espada de um parceiro também acerta os inimigos do Trepang2.
+[*]Os inimigos do Trepang2 lutam contra mobs perto de qualquer jogador. O Foco (Q) de qualquer jogador desacelera o Minecraft para todos (o Trepang2 Co-op compartilha a câmera lenta).
+[*]Um parceiro sem o DeadPixel ainda pode jogar na sessão: os mobs do Minecraft o deixam em paz, e ele não vê o Minecraft. Se o host não tiver o DeadPixel, o DeadPixel dos parceiros fica de fora dessa sessão.
+[/list]
+
+[b]Teclas:[/b] F8 renivela o chão e coloca blocos de teste à sua frente, F10 desenha o Minecraft por baixo ou por cima da interface do jogo, Ctrl+F10 grava um trace de quadros no log (para relatar bugs). F4, F6 e F7 são do Trepang2 Co-op.
+
+[b]Dano aos parceiros (host):[/b] [font=Courier New]partner_mob_damage[/font] em [font=Courier New]…\Win64\ue4ss\Mods\T2Passthrough\config.ini[/font] (porcentagem, 0–200, padrão 100) ajusta o dano dos mobs aos parceiros. O launcher reescreve esse arquivo no SAVE e no REPAIR, então ajuste de novo depois deles (ou defina [font=Courier New]"partner_mob_damage"[/font] em [font=Courier New]%LOCALAPPDATA%\DeadPixel\state.json[/font]).
+
+[b]Limitações conhecidas[/b]
+[list]
+[*]Sessões no modo Steam: ainda não (use o modo IP ou uma VPN).
+[*]Testado com 4 jogadores num só PC, em mapas de Horda. Sessões longas pela internet e fases da campanha ainda foram pouco testadas: conte para a gente o que encontrar.
+[*]Explosões do Minecraft não ferem os parceiros, e a armadura de um parceiro não reduz os golpes dos mobs (só a vida conta, como com as balas inimigas no Trepang2 Co-op).
+[*]Ainda não foi verificado se as flechas de um parceiro acertam os inimigos do Trepang2.
 [/list]
 
 [size=4][b][color=#c0473a]Solução de problemas[/color][/b][/size]
@@ -527,7 +701,7 @@ O DeadPixel e o [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co
 [size=4][b][color=#c0473a]需求[/color][/b][/size]
 [list]
 [*]Windows 10/11，显卡能同时运行两个游戏（测试：RTX 4050 笔记本，1920×1200 下 60 fps）。
-[*][b]Trepang2[/b]（Steam），在 build 2484（2024 年 7 月 30 日）上测试。单人。
+[*][b]Trepang2[/b]（Steam），在 build 2484（2024 年 7 月 30 日）上测试。单人，或配合 Trepang2 Co-op 联机（见“联机”）。
 [*][b]Minecraft: Java 版[/b] 及官方 Minecraft 启动器。DeadPixel 在独立的游戏文件夹中使用 Minecraft 26.3 与 Fabric Loader 0.19.5； 启动器会在首次启动时自行下载游戏。
 [/list]
 
@@ -553,7 +727,8 @@ Windows SmartScreen 可能会提示未知发布者（exe 没有代码签名）�
 [*][b]1–9、滚轮[/b] — 建造模式：快捷栏格子
 [*][b]E[/b] — 建造模式：Minecraft 物品栏（E 或 Esc 关闭）
 [*][b]F5[/b] — 画面中的 Minecraft 开/关
-[*][b]F6[/b] — 重新校准地面 + 在面前放测试方块
+[*][b]F8[/b] — 重新校准地面 + 在面前放测试方块
+[*][b]F10[/b] — Minecraft 绘制在游戏界面之下 / 之上
 [/list]
 
 [size=4][b][color=#c0473a]设置[/color][/b][/size]
@@ -564,11 +739,39 @@ DeadPixel → [b]SETTINGS[/b]：Minecraft 的渲染分辨率（默认 75%）、�
 [size=4][b][color=#c0473a]卸载[/color][/b][/size]
 DeadPixel → [b]INSTALL → UNINSTALL[/b]（或 Windows [i]应用和功能 → DeadPixel[/i]）。所有内容都会删除，备份的文件会还原，Minecraft 配置会被移除； 如果你要求，你的 Minecraft 世界会保留。
 
-[size=4][b][color=#c0473a]与 Trepang2 Co-op 一起使用[/color][/b][/size]
-DeadPixel 和 [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url]（1.0.29 或更新）可以按任意顺序装进同一个游戏。它们共用同一个 UE4SS，每个安装程序只添加自己的设置， 卸载其中一个不会影响另一个。在 1.1.x 上安装 DeadPixel 1.1.3 还会修复被 1.1.2 关掉的 Trepang2 Co-op。
+[size=4][b][color=#c0473a]联机（配合 Trepang2 Co-op）[/color][/b][/size]
+DeadPixel 可以在 [url=https://github.com/ImmortalSouull/trepang2-coop]Trepang2 Co-op[/url] 的联机会话中使用，最多 4 名玩家。 [b]所有人都需要 Trepang2 Co-op 1.0.31 或更新版本，以及 DeadPixel 1.2.0 或更新版本[/b]，两者装在同一个游戏里 （安装顺序随意：它们共用同一个 UE4SS，卸载其中一个不会影响另一个）。
+
+[b]工作方式。[/b] 每位玩家照常启动 DeadPixel（DEPLOY：自己的 Minecraft 先打开世界，然后启动 Trepang2），再像平常一样在 Trepang2 Co-op 的 F4 菜单里创建或加入会话。Trepang2 主机的 Minecraft 会向其他人开放自己的世界，每位队友的 Minecraft 会自动离开自己的世界，通过 Trepang2 Co-op 所连接的地址加入主机的世界。离开、切换关卡和重新连接也同样跟随 Trepang2 Co-op。
+
+[b]需求[/b]
 [list]
-[*]在联机会话中 DeadPixel 暂时会自动关闭（联机支持正在开发中；单人游戏一切照常）。
-[*]F6 和 F7 在两个模组里都有功能，按一次会同时触发两边。
+[*]Trepang2 Co-op 使用 IP 模式：直连 IP，或 Radmin VPN、ZeroTier 等 VPN。暂不支持 Steam 模式的会话（DeadPixel 在其中保持关闭； 单人游戏不受影响）。
+[*]主机除了 Trepang2 Co-op 的 UDP 7777 之外，还要为 Minecraft 开放 [b]TCP 25565[/b]。使用 VPN 时通常什么都不用开放。
+[*]每位玩家都需要自己的 Minecraft: Java 版账号。
+[*]如果主机的 Minecraft 需要通过与 Trepang2 Co-op 所连接的地址不同的地址访问（另一个 VPN、转发到其他端口），每位队友在 DeadPixel → SETTINGS →“Co-op: host address for Minecraft”中填入该地址（如果 25565 已被占用，主机修改“Co-op: Minecraft port”）。 留空即为自动。
+[/list]
+
+[b]共享内容[/b]
+[list]
+[*]同一个 Minecraft 世界：方块、生物、TNT、火和弹坑对所有人都一样。每位玩家通过自己的摄像机看到它，并合成进自己的 Trepang2 画面。
+[*]所有人的地面一致：主机的 DeadPixel 校准地面并发送给队友（主机按 F8 会为所有人重新校准）。
+[*]生物会追杀每一位装有 DeadPixel 的玩家。生物的一击对队友造成的生命损失与对主机相同（遵循 Trepang2 Co-op 的生命值和倒地规则）。 隐身（E）只隐藏使用它的那位玩家。
+[*]所有人的子弹都能破坏方块、击中生物，所有人的飞踢都能踢飞生物，每颗手雷只留下一个弹坑，每个人都有建造模式和自己的快捷栏。 队友挥剑也能砍中 Trepang2 的敌人。
+[*]Trepang2 的敌人会在任何玩家附近与生物交战。任何玩家的专注（Q）都会让所有人的 Minecraft 变慢（Trepang2 Co-op 会同步慢动作）。
+[*]没装 DeadPixel 的队友也能加入会话：Minecraft 的生物不会理他，他也看不到 Minecraft。如果主机没装 DeadPixel， 队友的 DeadPixel 不会参与该会话。
+[/list]
+
+[b]按键：[/b] F8 重新校准地面并在面前放测试方块，F10 让 Minecraft 绘制在游戏界面之下或之上，Ctrl+F10 把帧追踪写入日志（用于报告 bug）。 F4、F6 和 F7 归 Trepang2 Co-op 使用。
+
+[b]对队友的伤害（主机）：[/b] [font=Courier New]…\Win64\ue4ss\Mods\T2Passthrough\config.ini[/font] 中的 [font=Courier New]partner_mob_damage[/font]（百分比，0–200，默认 100） 调整生物对队友造成的伤害。启动器在 SAVE 和 REPAIR 时会重写该文件，所以之后要重新设置（或在 [font=Courier New]%LOCALAPPDATA%\DeadPixel\state.json[/font] 中设置 [font=Courier New]"partner_mob_damage"[/font]）。
+
+[b]已知限制[/b]
+[list]
+[*]Steam 模式会话：暂不支持（请使用 IP 模式或 VPN）。
+[*]已在一台 PC 上以 4 名玩家在 Horde 地图上测试。通过互联网的长时间会话和战役关卡目前测试较少：遇到问题请反馈。
+[*]Minecraft 的爆炸不会伤到队友，队友的护甲也不会减轻生物的攻击（只扣生命值，与 Trepang2 Co-op 中敌人的子弹一样）。
+[*]队友的箭能否命中 Trepang2 的敌人尚未验证。
 [/list]
 
 [size=4][b][color=#c0473a]疑难解答[/color][/b][/size]

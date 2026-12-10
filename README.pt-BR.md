@@ -38,7 +38,7 @@ lado da sala.
 
 ## Requisitos
 - Windows 10/11 e uma GPU que rode os dois jogos (testado: RTX 4050 notebook, 60 fps em 1920×1200).
-- **Trepang2** (Steam), testado na build 2484 (30/07/2024). Um jogador.
+- **Trepang2** (Steam), testado na build 2484 (30/07/2024). Um jogador, ou co-op com o Trepang2 Co-op (veja Co-op).
 - **Minecraft: Java Edition** com o Minecraft Launcher oficial. O DeadPixel usa Minecraft 26.3 com Fabric Loader 0.19.5 numa
   pasta própria; o launcher baixa o jogo no primeiro início.
 
@@ -64,7 +64,8 @@ mesmo*. Alguns antivírus marcam `dwmapi.dll` / `dxgi.dll` (o UE4SS e o ReShade 
 | 1–9, roda | Construção: espaço da barra |
 | E | Construção: inventário do Minecraft (E ou Esc fecha) |
 | F5 | Minecraft na imagem liga/desliga |
-| F6 | Renivelar o chão + blocos de teste à frente |
+| F8 | Renivelar o chão + blocos de teste à frente |
+| F10 | Minecraft por baixo / por cima da interface do jogo |
 
 ## Configurações
 DeadPixel → **SETTINGS**: resolução de renderização do Minecraft (75% por padrão), se os mobs caçam você, se os aliados
@@ -77,13 +78,56 @@ relatório curto (texto do erro e pilha de chamadas, sem dados pessoais). SETTIN
 DeadPixel → **INSTALL → UNINSTALL** (ou Windows *Aplicativos → DeadPixel*). Tudo sai, os arquivos com backup voltam e o perfil
 do Minecraft é removido; seu mundo do Minecraft fica, se você pedir.
 
-## Com o Trepang2 Co-op
-O DeadPixel e o [Trepang2 Co-op](https://github.com/ImmortalSouull/trepang2-coop) (1.0.29 ou mais novo) podem ser instalados no mesmo jogo em qualquer ordem.
-Eles compartilham um único UE4SS, cada instalador só adiciona as próprias configurações e desinstalar um não quebra
-o outro. Instalar o DeadPixel 1.1.3 por cima da 1.1.x também conserta uma instalação do Trepang2 Co-op que a 1.1.2
-tinha desativado.
-- Numa sessão co-op, o DeadPixel por enquanto se desliga sozinho (o suporte a co-op está em desenvolvimento; no modo solo tudo funciona como sempre).
-- F6 e F7 são usadas pelos dois mods, então um só toque aciona os dois.
+## Co-op (com o Trepang2 Co-op)
+O DeadPixel funciona em sessões do [Trepang2 Co-op](https://github.com/ImmortalSouull/trepang2-coop) de até 4 jogadores.
+**Todos precisam do Trepang2 Co-op 1.0.31 ou mais novo e do DeadPixel 1.2.0 ou mais novo**, os dois instalados no mesmo
+jogo (em qualquer ordem: eles compartilham um único UE4SS, e desinstalar um não quebra o outro).
+
+**Como funciona.** Cada jogador inicia o DeadPixel como sempre (DEPLOY: o próprio Minecraft abre o mundo e depois o
+Trepang2 inicia) e então hospeda ou entra pelo menu F4 do Trepang2 Co-op, como de costume. O Minecraft do host do
+Trepang2 abre o mundo para os outros, e o Minecraft de cada parceiro sai do próprio mundo e entra no do host sozinho, no
+mesmo endereço em que o Trepang2 Co-op se conectou. Sair, trocar de fase e reconectar acompanham o Trepang2 Co-op do
+mesmo jeito.
+
+**Requisitos**
+- Modo IP no Trepang2 Co-op: IP direto ou uma VPN como Radmin VPN ou ZeroTier. Sessões no modo Steam ainda não são
+  suportadas (o DeadPixel fica desligado nelas; o modo um jogador não é afetado).
+- O host abre a **TCP 25565** para o Minecraft, além da UDP 7777 do Trepang2 Co-op. Com VPN normalmente não é preciso
+  abrir nada.
+- Cada jogador precisa da própria conta do Minecraft: Java Edition.
+- Se o Minecraft do host tiver que ser acessado por um endereço diferente do usado pelo Trepang2 Co-op (outra VPN,
+  redirecionamento para outra porta), cada parceiro o informa em DeadPixel → SETTINGS → "Co-op: host address for
+  Minecraft" (e o host muda "Co-op: Minecraft port" se a 25565 estiver ocupada). Vazio significa automático.
+
+**O que é compartilhado**
+- Um único mundo do Minecraft: blocos, mobs, TNT, fogo e crateras são os mesmos para todos. Cada jogador o vê pela
+  própria câmera, composto na própria imagem do Trepang2.
+- O chão de todos se alinha: o DeadPixel do host nivela o chão e o envia aos parceiros (F8 no host renivela para
+  todos).
+- Os mobs caçam todo jogador que tem o DeadPixel. Um golpe de mob tira de um parceiro tanta vida quanto do host (valem
+  as regras de vida e de jogador derrubado do Trepang2 Co-op). A Camuflagem (E) esconde só quem a ativa.
+- As balas de todos quebram blocos e acertam mobs, o chute de qualquer um arremessa mobs, cada granada deixa exatamente
+  uma cratera e todos têm o modo construção com a própria barra. O golpe de espada de um parceiro também acerta os
+  inimigos do Trepang2.
+- Os inimigos do Trepang2 lutam contra mobs perto de qualquer jogador. O Foco (Q) de qualquer jogador desacelera o
+  Minecraft para todos (o Trepang2 Co-op compartilha a câmera lenta).
+- Um parceiro sem o DeadPixel ainda pode jogar na sessão: os mobs do Minecraft o deixam em paz, e ele não vê o
+  Minecraft. Se o host não tiver o DeadPixel, o DeadPixel dos parceiros fica de fora dessa sessão.
+
+**Teclas:** F8 renivela o chão e coloca blocos de teste à sua frente, F10 desenha o Minecraft por baixo ou por cima da
+interface do jogo, Ctrl+F10 grava um trace de quadros no log (para relatar bugs). F4, F6 e F7 são do Trepang2 Co-op.
+
+**Dano aos parceiros (host):** `partner_mob_damage` em `…\Win64\ue4ss\Mods\T2Passthrough\config.ini` (porcentagem,
+0–200, padrão 100) ajusta o dano dos mobs aos parceiros. O launcher reescreve esse arquivo no SAVE e no REPAIR, então
+ajuste de novo depois deles (ou defina `"partner_mob_damage"` em `%LOCALAPPDATA%\DeadPixel\state.json`).
+
+**Limitações conhecidas**
+- Sessões no modo Steam: ainda não (use o modo IP ou uma VPN).
+- Testado com 4 jogadores num só PC, em mapas de Horda. Sessões longas pela internet e fases da campanha ainda foram
+  pouco testadas: conte para a gente o que encontrar.
+- Explosões do Minecraft não ferem os parceiros, e a armadura de um parceiro não reduz os golpes dos mobs (só a vida
+  conta, como com as balas inimigas no Trepang2 Co-op).
+- Ainda não foi verificado se as flechas de um parceiro acertam os inimigos do Trepang2.
 
 ## Solução de problemas
 - Nada do Minecraft no Trepang2: o Minecraft precisa estar no mundo antes de você iniciar uma fase; F5 liga a imagem.

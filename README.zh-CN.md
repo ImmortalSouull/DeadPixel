@@ -32,7 +32,7 @@
 
 ## 需求
 - Windows 10/11，显卡能同时运行两个游戏（测试：RTX 4050 笔记本，1920×1200 下 60 fps）。
-- **Trepang2**（Steam），在 build 2484（2024 年 7 月 30 日）上测试。单人。
+- **Trepang2**（Steam），在 build 2484（2024 年 7 月 30 日）上测试。单人，或配合 Trepang2 Co-op 联机（见“联机”）。
 - **Minecraft: Java 版** 及官方 Minecraft 启动器。DeadPixel 在独立的游戏文件夹中使用 Minecraft 26.3 与 Fabric Loader 0.19.5；
   启动器会在首次启动时自行下载游戏。
 
@@ -57,7 +57,8 @@ Windows SmartScreen 可能会提示未知发布者（exe 没有代码签名）�
 | 1–9、滚轮 | 建造模式：快捷栏格子 |
 | E | 建造模式：Minecraft 物品栏（E 或 Esc 关闭） |
 | F5 | 画面中的 Minecraft 开/关 |
-| F6 | 重新校准地面 + 在面前放测试方块 |
+| F8 | 重新校准地面 + 在面前放测试方块 |
+| F10 | Minecraft 绘制在游戏界面之下 / 之上 |
 
 ## 设置
 DeadPixel → **SETTINGS**：Minecraft 的渲染分辨率（默认 75%）、生物是否追杀你、友军是否也会与生物战斗。下次启动 Trepang2 时生效。
@@ -69,11 +70,47 @@ SETTINGS →“Send crash reports”可以关闭。
 DeadPixel → **INSTALL → UNINSTALL**（或 Windows *应用和功能 → DeadPixel*）。所有内容都会删除，备份的文件会还原，Minecraft 配置会被移除；
 如果你要求，你的 Minecraft 世界会保留。
 
-## 与 Trepang2 Co-op 一起使用
-DeadPixel 和 [Trepang2 Co-op](https://github.com/ImmortalSouull/trepang2-coop)（1.0.29 或更新）可以按任意顺序装进同一个游戏。它们共用同一个 UE4SS，每个安装程序只添加自己的设置，
-卸载其中一个不会影响另一个。在 1.1.x 上安装 DeadPixel 1.1.3 还会修复被 1.1.2 关掉的 Trepang2 Co-op。
-- 在联机会话中 DeadPixel 暂时会自动关闭（联机支持正在开发中；单人游戏一切照常）。
-- F6 和 F7 在两个模组里都有功能，按一次会同时触发两边。
+## 联机（配合 Trepang2 Co-op）
+DeadPixel 可以在 [Trepang2 Co-op](https://github.com/ImmortalSouull/trepang2-coop) 的联机会话中使用，最多 4 名玩家。
+**所有人都需要 Trepang2 Co-op 1.0.31 或更新版本，以及 DeadPixel 1.2.0 或更新版本**，两者装在同一个游戏里
+（安装顺序随意：它们共用同一个 UE4SS，卸载其中一个不会影响另一个）。
+
+**工作方式。** 每位玩家照常启动 DeadPixel（DEPLOY：自己的 Minecraft 先打开世界，然后启动 Trepang2），再像平常一样在
+Trepang2 Co-op 的 F4 菜单里创建或加入会话。Trepang2 主机的 Minecraft 会向其他人开放自己的世界，每位队友的 Minecraft
+会自动离开自己的世界，通过 Trepang2 Co-op 所连接的地址加入主机的世界。离开、切换关卡和重新连接也同样跟随 Trepang2 Co-op。
+
+**需求**
+- Trepang2 Co-op 使用 IP 模式：直连 IP，或 Radmin VPN、ZeroTier 等 VPN。暂不支持 Steam 模式的会话（DeadPixel 在其中保持关闭；
+  单人游戏不受影响）。
+- 主机除了 Trepang2 Co-op 的 UDP 7777 之外，还要为 Minecraft 开放 **TCP 25565**。使用 VPN 时通常什么都不用开放。
+- 每位玩家都需要自己的 Minecraft: Java 版账号。
+- 如果主机的 Minecraft 需要通过与 Trepang2 Co-op 所连接的地址不同的地址访问（另一个 VPN、转发到其他端口），每位队友在
+  DeadPixel → SETTINGS →“Co-op: host address for Minecraft”中填入该地址（如果 25565 已被占用，主机修改“Co-op: Minecraft port”）。
+  留空即为自动。
+
+**共享内容**
+- 同一个 Minecraft 世界：方块、生物、TNT、火和弹坑对所有人都一样。每位玩家通过自己的摄像机看到它，并合成进自己的 Trepang2 画面。
+- 所有人的地面一致：主机的 DeadPixel 校准地面并发送给队友（主机按 F8 会为所有人重新校准）。
+- 生物会追杀每一位装有 DeadPixel 的玩家。生物的一击对队友造成的生命损失与对主机相同（遵循 Trepang2 Co-op 的生命值和倒地规则）。
+  隐身（E）只隐藏使用它的那位玩家。
+- 所有人的子弹都能破坏方块、击中生物，所有人的飞踢都能踢飞生物，每颗手雷只留下一个弹坑，每个人都有建造模式和自己的快捷栏。
+  队友挥剑也能砍中 Trepang2 的敌人。
+- Trepang2 的敌人会在任何玩家附近与生物交战。任何玩家的专注（Q）都会让所有人的 Minecraft 变慢（Trepang2 Co-op 会同步慢动作）。
+- 没装 DeadPixel 的队友也能加入会话：Minecraft 的生物不会理他，他也看不到 Minecraft。如果主机没装 DeadPixel，
+  队友的 DeadPixel 不会参与该会话。
+
+**按键：** F8 重新校准地面并在面前放测试方块，F10 让 Minecraft 绘制在游戏界面之下或之上，Ctrl+F10 把帧追踪写入日志（用于报告 bug）。
+F4、F6 和 F7 归 Trepang2 Co-op 使用。
+
+**对队友的伤害（主机）：** `…\Win64\ue4ss\Mods\T2Passthrough\config.ini` 中的 `partner_mob_damage`（百分比，0–200，默认 100）
+调整生物对队友造成的伤害。启动器在 SAVE 和 REPAIR 时会重写该文件，所以之后要重新设置（或在 `%LOCALAPPDATA%\DeadPixel\state.json`
+中设置 `"partner_mob_damage"`）。
+
+**已知限制**
+- Steam 模式会话：暂不支持（请使用 IP 模式或 VPN）。
+- 已在一台 PC 上以 4 名玩家在 Horde 地图上测试。通过互联网的长时间会话和战役关卡目前测试较少：遇到问题请反馈。
+- Minecraft 的爆炸不会伤到队友，队友的护甲也不会减轻生物的攻击（只扣生命值，与 Trepang2 Co-op 中敌人的子弹一样）。
+- 队友的箭能否命中 Trepang2 的敌人尚未验证。
 
 ## 疑难解答
 - Trepang2 里看不到 Minecraft：开始关卡前 Minecraft 必须已进入世界；F5 切换画面。Trepang2 必须使用 DirectX 11 运行（默认；DEPLOY 会传入 `-dx11`）。
