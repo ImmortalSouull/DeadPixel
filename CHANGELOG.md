@@ -2,6 +2,12 @@
 
 **Русский** · [English](#english)
 
+## 1.2.2 — 2026-12-21
+- В отчётах об ошибках больше нет ничего личного, проверено по всему коду на выдуманных игроках: имена (Windows, ПК, Steam, ники), IP-адреса, Steam ID и другие номера, почта и пути к папкам вырезаются из каждого текста до отправки.
+- Дампы памяти не отправляются, а сервер отчётов больше не определяет город по адресу отправителя.
+- Раньше отчёт о вылете Minecraft мог содержать имена игроков из текста вылета самого Minecraft. Обновитесь, пожалуйста.
+- Изменился только лаунчер; внутриигровая часть та же, что в 1.2.1.
+
 ## 1.2.1 — 2026-12-10
 **Новое (по желанию, выключено по умолчанию):** `tnt_hurts_players=1` в разделе `[deadpixel]` файла config.ini
 (`…\Win64\ue4ss\Mods\T2Passthrough\config.ini`): взрывы TNT и криперов Minecraft ранят игрока (хоста или в одиночной
@@ -46,6 +52,12 @@ Minecraft не ранят напарников, броня напарника н
 **Известные проблемы:** в кооп-сессии Trepang2 Co-op DeadPixel пока выключается сам (поддержку кооператива ещё
 делаем, в одиночной игре всё работает). Клавиши F6 и F7 заняты в обоих модах, поэтому одно нажатие срабатывает
 в обоих.
+
+## 1.2.2 — 2026-12-21
+- Nothing personal in error reports any more, checked in the whole code with made-up players: names (Windows, PC, Steam, nicknames), IP addresses, Steam and other ids, mail addresses and folder paths are taken out of every text before it is sent.
+- No memory dumps are sent, and the report server no longer works out a city from the sender's address.
+- Before this, a report on a Minecraft crash could hold player names from Minecraft's own crash text. Please update.
+- Only the launcher changed; the in-game part is the same as 1.2.1.
 
 ## 1.2.1 — 2026-12-10
 **New (optional, off by default):** `tnt_hurts_players=1` in the `[deadpixel]` section of config.ini
