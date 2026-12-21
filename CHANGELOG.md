@@ -2,6 +2,11 @@
 
 **Русский** · [English](#english)
 
+## 1.2.3 — 2026-12-21
+- Лаунчер теперь на семи языках: английский, русский, немецкий, испанский, польский, бразильский португальский и упрощённый китайский. Открывается на языке Windows, переключатель — вверху.
+- Если вышла новая версия, лаунчер покажет её рядом со своим номером; щелчок открывает страницу загрузки. При открытии он один раз спрашивает у GitHub номер версии и ничего о вас не отправляет. `"check_updates": false` в `state.json` выключает проверку.
+- Изменился только лаунчер; внутриигровая часть та же, что в 1.2.1.
+
 ## 1.2.2 — 2026-12-21
 - В отчётах об ошибках больше нет ничего личного, проверено по всему коду на выдуманных игроках: имена (Windows, ПК, Steam, ники), IP-адреса, Steam ID и другие номера, почта и пути к папкам вырезаются из каждого текста до отправки.
 - Дампы памяти не отправляются, а сервер отчётов больше не определяет город по адресу отправителя.
@@ -52,6 +57,11 @@ Minecraft не ранят напарников, броня напарника н
 **Известные проблемы:** в кооп-сессии Trepang2 Co-op DeadPixel пока выключается сам (поддержку кооператива ещё
 делаем, в одиночной игре всё работает). Клавиши F6 и F7 заняты в обоих модах, поэтому одно нажатие срабатывает
 в обоих.
+
+## 1.2.3 — 2026-12-21
+- The launcher speaks seven languages now: English, Russian, German, Spanish, Polish, Brazilian Portuguese and Simplified Chinese. It starts in the language of Windows; the switch is at the top.
+- When a newer version is out, the launcher shows it next to its own version number; a click opens the download page. It asks GitHub for the version number once when it opens and sends nothing about you. `"check_updates": false` in `state.json` turns it off.
+- Only the launcher changed; the in-game part is the same as 1.2.1.
 
 ## 1.2.2 — 2026-12-21
 - Nothing personal in error reports any more, checked in the whole code with made-up players: names (Windows, PC, Steam, nicknames), IP addresses, Steam and other ids, mail addresses and folder paths are taken out of every text before it is sent.
